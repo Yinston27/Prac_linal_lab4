@@ -1,0 +1,2195 @@
+\documentclass[14pt,a4paper]{extarticle}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\IfFontExistsTF{Liberation Serif}
+  {\setmainfont{Liberation Serif}}
+  {\setmainfont{Times New Roman}}
+\IfFontExistsTF{Liberation Mono}{
+  \setmonofont{Liberation Mono}
+  \newfontfamily\cyrillicfonttt{Liberation Mono}
+}{
+  \setmonofont{Courier New}
+  \newfontfamily\cyrillicfonttt{Courier New}
+}
+
+\usepackage[left=30mm,right=15mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\emergencystretch}{2em}
+\linespread{1.25}
+\raggedbottom
+
+\usepackage{amsmath,amssymb}
+\usepackage{array,tabularx}
+\usepackage{graphicx,caption,float,flafter,placeins}
+
+\graphicspath{{figures/}{images/}}
+
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Лабораторная работа № 4. Динамические системы}}
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\DeclareCaptionLabelSeparator{reportdash}{~---~}
+\captionsetup{font=small,labelsep=reportdash}
+\captionsetup[figure]{name=Рисунок,justification=centering}
+\captionsetup[table]{name=Таблица,position=top}
+\newcommand{\columnvec}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\codefontsize}{\fontsize{9.5pt}{11.75pt}\selectfont}
+\DeclareMathOperator{\Span}{span}
+
+\begin{document}
+\renewcommand{\contentsname}{СОДЕРЖАНИЕ}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+{\bfseries МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ\\
+РОССИЙСКОЙ ФЕДЕРАЦИИ}\par
+\medskip
+Федеральное государственное автономное образовательное учреждение\\
+высшего образования\par
+{\bfseries «НАЦИОНАЛЬНЫЙ ИССЛЕДОВАТЕЛЬСКИЙ УНИВЕРСИТЕТ\\
+ИТМО»}\par
+
+\vfill
+
+{\large\bfseries ОТЧЁТ\\
+О ЛАБОРАТОРНОЙ РАБОТЕ №~4}\par
+\medskip
+по дисциплине «Практическая линейная алгебра»\par
+\medskip
+Динамические системы\par
+
+\vfill
+\vfill
+
+Санкт-Петербург\\
+2026
+\end{center}
+\end{titlepage}
+
+\setcounter{page}{2}
+\section*{СПИСОК ИСПОЛНИТЕЛЕЙ}
+
+\noindent
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|p{3.4cm}|}
+\hline
+\textbf{ФИО} & \textbf{Выполненный раздел} & \textbf{Подпись, дата} \\ \hline
+Страмилов Л.\,В. & Задание 1, пункт 1 & \\ \hline
+\end{tabularx}
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\section{Непрерывные динамические системы}
+
+Возьмём два неколлинеарных вектора, не лежащих на координатных осях,
+\[
+v_1=\columnvec{1}{1},\qquad v_2=\columnvec{1}{2}.
+\]
+
+\subsection{Пункт 1. Асимптотически устойчивая система}
+
+По условию система должна быть асимптотически устойчивой. При этом
+если $x(0)=v_1$, то $x(t)\in\Span\{v_1\}$, а если $x(0)=v_2$,
+то $x(t)\in\Span\{v_2\}$ при всех $t\geq 0$.
+
+Другими словами, если точка начала движение в $v_1$ или $v_2$, то во все
+последующие моменты времени она должна оставаться на прямой
+$\Span\{v_1\}$ или $\Span\{v_2\}$ соответственно.
+Значит, начальная скорость в каждом случае должна быть направлена
+вдоль той же прямой. Из $\dot x(0)=Ax(0)$ получаем
+\begin{align*}
+x(0)=v_1 &\ \Longrightarrow\ \dot x(0)=Av_1=\lambda_1v_1,\\
+x(0)=v_2 &\ \Longrightarrow\ \dot x(0)=Av_2=\lambda_2v_2.
+\end{align*}
+То есть $v_1$ и $v_2$ должны быть собственными векторами матрицы $A$.
+
+Решим уравнение $\dot x(t)=Ax(t)$. Для постоянной матрицы $A$
+решение с начальным условием $x(0)$ имеет вид $x(t)=e^{At}x(0)$.
+Рассмотрим случай $x(0)=v_1$. Тогда $x(t)=e^{At}v_1$. Из равенства
+$Av_1=\lambda_1v_1$ получаем
+\[
+A^2v_1=A(\lambda_1v_1)=\lambda_1Av_1=\lambda_1^2v_1.
+\]
+Аналогично $A^kv_1=\lambda_1^kv_1$ для всех $k\geq 1$.
+Распишем матричную экспоненту по ряду. Обозначим единичную матрицу
+через $I$.
+\begin{align*}
+e^{At}v_1
+  &=\left(I+tA+\frac{t^2}{2!}A^2+\frac{t^3}{3!}A^3+\dotsb\right)v_1\\
+  &=v_1+t\lambda_1v_1+\frac{t^2}{2!}\lambda_1^2v_1
+     +\frac{t^3}{3!}\lambda_1^3v_1+\dotsb\\
+  &=\left(1+t\lambda_1+\frac{(\lambda_1t)^2}{2!}
+          +\frac{(\lambda_1t)^3}{3!}+\dotsb\right)v_1\\
+  &=e^{\lambda_1t}v_1.
+\end{align*}
+Так же для $x(0)=v_2$ получаем $e^{At}v_2=e^{\lambda_2t}v_2$.
+В каждом случае $x(t)$ остаётся кратным начальному вектору.
+
+Чтобы система получилась асимптотически устойчивой, в частности нужно,
+чтобы решения из $v_1$ и $v_2$ стремились к нулю. Для этого обе
+экспоненты $e^{\lambda_1t}$ и $e^{\lambda_2t}$ должны стремиться к нулю
+при $t\to\infty$, то есть $\lambda_1<0$ и $\lambda_2<0$.
+Пусть $\lambda_1=-1$, $\lambda_2=-2$.
+
+Построим матрицу $A$. Соберём $v_1$ и $v_2$ в столбцы одной матрицы.
+Тогда столбцами произведения будут $Av_1=-v_1$ и $Av_2=-2v_2$.
+\[
+A\begin{pmatrix}1&1\\1&2\end{pmatrix}
+ =\begin{pmatrix}-1&-2\\-1&-4\end{pmatrix}.
+\]
+Умножим обе части справа на обратную матрицу. Получаем
+\begin{equation}\label{eq:item1-matrix}
+\begin{aligned}
+A
+  &=\begin{pmatrix}-1&-2\\-1&-4\end{pmatrix}
+    \begin{pmatrix}1&1\\1&2\end{pmatrix}^{-1}\\
+  &=\begin{pmatrix}-1&-2\\-1&-4\end{pmatrix}
+    \begin{pmatrix}2&-1\\-1&1\end{pmatrix}
+    =\begin{pmatrix}0&-1\\2&-3\end{pmatrix}.
+\end{aligned}
+\end{equation}
+
+\subsubsection*{Проверка собственных чисел и векторов}
+
+Рассмотрим полученную матрицу $A$ из формулы \eqref{eq:item1-matrix}.
+Найдём её собственные числа из уравнения $\det(A-\lambda I)=0$.
+\begin{align*}
+\det(A-\lambda I)
+  &=\begin{vmatrix}-\lambda&-1\\2&-3-\lambda\end{vmatrix}\\
+  &=\lambda(3+\lambda)+2
+    =\lambda^2+3\lambda+2
+    =(\lambda+1)(\lambda+2).
+\end{align*}
+Значит, $\lambda_1=-1$ и $\lambda_2=-2$.
+
+Найдём собственные векторы. Обозначим искомый вектор через
+$u=(u_1,u_2)^{\mathsf T}$. При $\lambda_1=-1$ получаем
+\[
+\begin{pmatrix}0&-1\\2&-3\end{pmatrix}\columnvec{u_1}{u_2}
+ =\columnvec{-u_1}{-u_2},
+ \qquad
+ \begin{cases}
+ -u_2=-u_1,\\
+ 2u_1-3u_2=-u_2.
+ \end{cases}
+\]
+Оба уравнения дают $u_2=u_1$, поэтому $u=u_1v_1$, где $u_1\ne 0$.
+
+При $\lambda_2=-2$ получаем
+\[
+\begin{pmatrix}0&-1\\2&-3\end{pmatrix}\columnvec{u_1}{u_2}
+ =\columnvec{-2u_1}{-2u_2},
+ \qquad
+ \begin{cases}
+ -u_2=-2u_1,\\
+ 2u_1-3u_2=-2u_2.
+ \end{cases}
+\]
+Оба уравнения дают $u_2=2u_1$, поэтому $u=u_1v_2$, где $u_1\ne 0$.
+
+Таким образом, у матрицы два собственных числа и два собственных
+направления. Им соответствуют две жордановы цепочки длины~1,
+поэтому дополнительных обобщённых собственных векторов нет.
+
+\subsubsection*{Проверка устойчивости}
+
+Покажем, что матрица $A$ действительно даёт нужную динамическую
+систему. Векторы $v_1$ и $v_2$ образуют базис, значит, любое начальное
+положение можно записать как $x(0)=c_1v_1+c_2v_2$.
+Тогда
+\begin{equation}\label{eq:item1-solution}
+\begin{aligned}
+x(t)&=e^{At}(c_1v_1+c_2v_2)\\
+    &=c_1e^{-t}v_1+c_2e^{-2t}v_2.
+\end{aligned}
+\end{equation}
+Обе экспоненты стремятся к нулю при $t\to\infty$, поэтому
+$x(t)\to 0$ при любом начальном положении. Система асимптотически
+устойчива.
+
+\subsubsection*{Моделирование}
+
+Для построения графиков запишем решение \eqref{eq:item1-solution}
+по координатам. Подставим в него $t=0$ и $x(0)=(p,q)^{\mathsf T}$.
+\[
+\columnvec{p}{q}
+  =c_1\columnvec{1}{1}+c_2\columnvec{1}{2}
+  =\columnvec{c_1+c_2}{c_1+2c_2}.
+\]
+Вычтем первое уравнение из второго. Получим $c_2=q-p$.
+Тогда $c_1=p-c_2=2p-q$. Подставим координаты $v_1$ и $v_2$
+в решение \eqref{eq:item1-solution}.
+\begin{equation}\label{eq:item1-components}
+\begin{cases}
+x_1(t)=c_1e^{-t}+c_2e^{-2t},\\
+x_2(t)=c_1e^{-t}+2c_2e^{-2t}.
+\end{cases}
+\end{equation}
+
+Возьмём пять ненулевых начальных состояний (таблица~\ref{tab:item1-starts}).
+Первые два совпадают с $v_1$ и $v_2$, поэтому для каждого из них
+один из коэффициентов равен нулю. У остальных состояний присутствуют
+обе составляющие.
+
+\begin{table}[!htbp]
+\centering
+\caption{Начальные состояния и коэффициенты решения}
+\label{tab:item1-starts}
+\begin{tabular}{|c|c|r|r|}
+\hline
+№ & $x(0)=(p,q)^{\mathsf T}$ & $c_1$ & $c_2$ \\ \hline
+1 & $(1,1)^{\mathsf T}$   &  1 &  0 \\ \hline
+2 & $(1,2)^{\mathsf T}$   &  0 &  1 \\ \hline
+3 & $(2,3)^{\mathsf T}$   &  1 &  1 \\ \hline
+4 & $(0,-1)^{\mathsf T}$  &  1 & $-1$ \\ \hline
+5 & $(-2,-3)^{\mathsf T}$ & $-1$ & $-1$ \\ \hline
+\end{tabular}
+\end{table}
+
+Вычислим значения $x_1$ и $x_2$ по формулам \eqref{eq:item1-components}
+на отрезке $0\leq t\leq 5$ с шагом $0{,}01$. На рисунках
+\ref{fig:item1-x1} и~\ref{fig:item1-x2} по горизонтали отложено время.
+На рисунке~\ref{fig:item1-phase} каждой точке соответствует пара
+$(x_1(t),x_2(t))$ в один и тот же момент времени. Кружками отмечены
+начальные состояния, стрелками показано направление движения.
+Цвет каждой траектории одинаков на всех трёх рисунках.
+Код построения приведён в приложении~А.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{item1_x1.pdf}
+\caption{Зависимость координаты $x_1$ от времени}
+\label{fig:item1-x1}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{item1_x2.pdf}
+\caption{Зависимость координаты $x_2$ от времени}
+\label{fig:item1-x2}
+\end{figure}
+
+\FloatBarrier
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.81\linewidth]{item1_phase.pdf}
+\caption{Фазовые траектории для пяти начальных состояний}
+\label{fig:item1-phase}
+\end{figure}
+
+\subsubsection*{Вывод по пункту 1}
+
+На фазовом портрете видно, что при старте из $v_1$ точка движется
+по прямой $x_2=x_1$, а при старте из $v_2$ --- по прямой $x_2=2x_1$.
+Остальные траектории изгибаются и подходят к нулю вдоль направления
+$v_1$. Это объясняется тем, что слагаемое с $e^{-2t}$ затухает быстрее
+слагаемого с $e^{-t}$.
+
+На рисунках~\ref{fig:item1-x1} и~\ref{fig:item1-x2} обе координаты
+со временем приближаются к нулю. При старте из $(0,-1)^{\mathsf T}$
+первая координата сначала удаляется от нуля. По формуле
+\eqref{eq:item1-components} для этого старта $x_1(t)=e^{-t}-e^{-2t}$.
+Она равна нулю при $t=0$, положительна при $t>0$ и стремится к нулю.
+Собственные числа различны и оба отрицательны. Поэтому тип фазового
+портрета --- \textbf{устойчивый узел}.
+
+% Следующие пункты задания 1 добавляются здесь.
+\subsection{Пункт 2. Неустойчивая система с одним собственным направлением}
+
+Нам нужно получить такую матрицу $A$, чтобы динамическая система
+$\dot x(t)=Ax(t)$ была неустойчивой и у $A$ не существовало двух
+неколлинеарных собственных векторов.
+
+Из прошлого пункта мы знаем, что если $Av=\lambda v$, где $v\ne0$,
+то при $x(0)=v$ получаем $x(t)=e^{At}v=e^{\lambda t}v$.
+Для построения неустойчивой системы выберем собственное число
+$\lambda_0>0$. Тогда расстояние от точки до начала координат будет расти без границ.
+
+Выберем характеристический многочлен с одним корнем $\lambda_0$
+кратности~2. При двойном корне у матрицы могут быть два линейно
+независимых собственных вектора, поэтому после построения матрицы
+отдельно проверим, сколько у неё собственных направлений.
+Желаемый многочлен имеет вид
+\[
+(\lambda-\lambda_0)^2=\lambda^2-2\lambda_0\lambda+\lambda_0^2.
+\]
+
+Пусть $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. Тогда
+\begin{align*}
+\det(A-\lambda I)
+  &=(a-\lambda)(d-\lambda)-bc\\
+  &=\lambda^2-(a+d)\lambda+(ad-bc).
+\end{align*}
+Сравним коэффициенты с желаемым многочленом. Получим
+\[
+a+d=2\lambda_0,\qquad ad-bc=\lambda_0^2.
+\]
+Возьмём $\lambda_0=3$. Тогда $a+d=6$. Пусть $a=7$, тогда
+$d=6-7=-1$. Из второго условия получаем
+\[
+7\cdot(-1)-bc=9
+\quad\Longrightarrow\quad -7-bc=9
+\quad\Longrightarrow\quad bc=-16.
+\]
+Возьмём $b=8$, $c=-2$. Получим матрицу
+\begin{equation}\label{eq:item2-matrix}
+A=\begin{pmatrix}7&8\\-2&-1\end{pmatrix}.
+\end{equation}
+
+\subsubsection*{Проверка собственных чисел и векторов}
+
+Проверим характеристический многочлен полученной матрицы.
+\begin{align*}
+\det(A-\lambda I)
+  &=(7-\lambda)(-1-\lambda)-8\cdot(-2)\\
+  &=-7+\lambda-7\lambda+\lambda^2+16\\
+  &=\lambda^2-6\lambda+9=(\lambda-3)^2.
+\end{align*}
+Значит, $\lambda_0=3$ --- единственное собственное число
+алгебраической кратности~2.
+
+Найдём собственные векторы из равенства $Az=3z$, где
+$z=(z_1,z_2)^{\mathsf T}$. Получаем
+\[
+\begin{pmatrix}7&8\\-2&-1\end{pmatrix}\columnvec{z_1}{z_2}
+=\columnvec{3z_1}{3z_2},
+\qquad
+\begin{cases}
+7z_1+8z_2=3z_1,\\
+-2z_1-z_2=3z_2.
+\end{cases}
+\]
+Из первого уравнения $4z_1=-8z_2$, из второго $-2z_1=4z_2$.
+Оба дают $z_1=-2z_2$. Тогда все собственные векторы имеют вид
+\[
+z=\columnvec{-2z_2}{z_2}=sv,\qquad
+v=\columnvec{-2}{1},\qquad s\in\mathbb R\setminus\{0\}.
+\]
+Таким образом, все собственные векторы лежат на одной прямой,
+поэтому условие о собственных направлениях выполнено.
+
+Собственное число $\lambda_0=3$ имеет алгебраическую кратность~2
+и геометрическую кратность~1. Поэтому ему соответствует одна
+жорданова цепочка длины~2. Возьмём собственный вектор $v$ и найдём
+обобщённый собственный вектор $w$ из равенства $(A-3I)w=v$.
+\[
+\begin{pmatrix}4&8\\-2&-4\end{pmatrix}\columnvec{w_1}{w_2}
+=\columnvec{-2}{1},
+\qquad
+\begin{cases}
+4w_1+8w_2=-2,\\
+-2w_1-4w_2=1.
+\end{cases}
+\]
+Разделим первую строку на $4$, а вторую на $-2$. В обоих случаях
+получаем $w_1+2w_2=-\tfrac12$. Возьмём $w_2=0$, тогда
+\[
+w=\columnvec{-\tfrac12}{0}.
+\]
+Векторы $v$ и $w$ образуют жорданову цепочку для собственного
+числа $3$. Для них выполнены равенства
+\[
+(A-3I)v=0,\qquad (A-3I)w=v.
+\]
+
+\subsubsection*{Общее решение и проверка неустойчивости}
+
+Положим $N=A-3I$. Тогда $Nv=0$, а $Nw=v\ne0$. Если бы $w$ был
+кратен $v$, то $Nw$ тоже был бы нулём. Поэтому $v$ и $w$
+линейно независимы и образуют базис плоскости. Кроме того,
+\[
+N^2v=N(Nv)=0,\qquad N^2w=Nv=0.
+\]
+Матрица $N^2$ обнуляет оба вектора базиса, поэтому $N^2=0$.
+
+Так как $v$ и $w$ образуют базис, любое начальное положение можно
+записать как $x(0)=\alpha v+\beta w$, где $\alpha,\beta\in\mathbb R$.
+Запишем решение нашей системы $x(t)=e^{At}x(0)$. Из $A=3I+N$
+и того, что $3I$ коммутирует с $N$, получаем
+\[
+e^{At}=e^{3tI}e^{tN}=e^{3t}(I+tN).
+\]
+В последнем равенстве использовали $N^2=0$, поэтому в ряду
+для $e^{tN}$ остаются только $I$ и $tN$. Тогда
+\begin{equation}\label{eq:item2-solution}
+\begin{aligned}
+x(t)&=e^{3t}(I+tN)(\alpha v+\beta w)\\
+    &=e^{3t}\bigl(\alpha v+\beta w+t\alpha Nv+t\beta Nw\bigr)\\
+    &=e^{3t}\bigl((\alpha+t\beta)v+\beta w\bigr).
+\end{aligned}
+\end{equation}
+
+Проверим, что полученная система действительно неустойчива.
+Возьмём $x(0)=v$, то есть $\alpha=1$ и $\beta=0$. Тогда
+\[
+x(t)=e^{3t}v,\qquad
+\lVert x(t)\rVert_2=\sqrt{(-2)^2+1^2}\,e^{3t}
+=\sqrt5\,e^{3t}\xrightarrow[t\to+\infty]{}+\infty.
+\]
+Мы нашли начальное положение, для которого траектория
+неограниченна. Следовательно, система неустойчива.
+
+\subsubsection*{Моделирование}
+
+Обозначим начальное положение через $x(0)=(p,q)^{\mathsf T}$.
+Подставим $t=0$ в формулу \eqref{eq:item2-solution}. Получим
+\[
+\columnvec{p}{q}
+=\alpha\columnvec{-2}{1}+\beta\columnvec{-\tfrac12}{0}
+=\columnvec{-2\alpha-\tfrac12\beta}{\alpha}.
+\]
+Из второй строки $\alpha=q$. Подставим это в первую строку.
+\[
+p=-2q-\tfrac12\beta
+\quad\Longrightarrow\quad
+\beta=-2p-4q.
+\]
+Теперь подставим координаты $v$ и $w$ в формулу \eqref{eq:item2-solution}
+и запишем решение по координатам.
+\begin{equation}\label{eq:item2-components}
+\begin{cases}
+x_1(t)=e^{3t}\bigl(-2(\alpha+t\beta)-\tfrac12\beta\bigr),\\
+x_2(t)=e^{3t}(\alpha+t\beta).
+\end{cases}
+\end{equation}
+
+Возьмём пять разных ненулевых начальных состояний из
+таблицы~\ref{tab:item2-starts}. Первые два состояния, $v$ и $-v$,
+лежат на собственной прямой и дают $\beta=0$. Для остальных трёх
+состояний $\beta\ne0$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Начальные состояния и коэффициенты решения}
+\label{tab:item2-starts}
+\begin{tabular}{|c|c|r|r|}
+\hline
+№ & $x(0)=(p,q)^{\mathsf T}$ & $\alpha$ & $\beta$ \\ \hline
+1 & $(-2,1)^{\mathsf T}$  & $1$  & $0$  \\ \hline
+2 & $(2,-1)^{\mathsf T}$  & $-1$ & $0$  \\ \hline
+3 & $(1,0)^{\mathsf T}$   & $0$  & $-2$ \\ \hline
+4 & $(0,1)^{\mathsf T}$   & $1$  & $-4$ \\ \hline
+5 & $(-1,-1)^{\mathsf T}$ & $-1$ & $6$  \\ \hline
+\end{tabular}
+\end{table}
+
+Вычислим значения $x_1$ и $x_2$ по формулам \eqref{eq:item2-components}
+на отрезке $0\leq t\leq0{,}5$ с шагом $0{,}01$. Выберем короткий
+отрезок, чтобы на рисунках был виден начальный участок траекторий
+при быстром росте координат. На рисунках~\ref{fig:item2-x1}
+и~\ref{fig:item2-x2} по горизонтали отложено время. На рисунке
+\ref{fig:item2-phase} каждой точке соответствует пара
+$(x_1(t),x_2(t))$ в один и тот же момент времени. Кружками отмечены
+начальные состояния, стрелками показано направление движения.
+Цвет каждой траектории одинаков на всех трёх рисунках.
+Код построения приведён в приложении~А.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{item2_x1.pdf}
+\caption{Зависимость координаты $x_1$ от времени для системы из пункта 2}
+\label{fig:item2-x1}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{item2_x2.pdf}
+\caption{Зависимость координаты $x_2$ от времени для системы из пункта 2}
+\label{fig:item2-x2}
+\end{figure}
+
+\FloatBarrier
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{item2_phase.pdf}
+\caption{Фазовые траектории для пяти начальных состояний в пункте 2}
+\label{fig:item2-phase}
+\end{figure}
+
+\subsubsection*{Вывод по пункту 2}
+
+На рисунке~\ref{fig:item2-phase} видно, что при старте из $v$ или $-v$
+точка движется по собственной прямой $x_1=-2x_2$ и удаляется от нуля.
+В этих двух случаях $\beta=0$, и решение имеет вид $e^{3t}\alpha v$.
+У остальных траекторий $\beta\ne0$, поэтому в решении появляется
+слагаемое $t\beta v$ и направление вектора $x(t)$ меняется со временем.
+
+Например, при старте из $(0,1)^{\mathsf T}$ имеем $\alpha=1$, $\beta=-4$,
+поэтому $x_2(t)=e^{3t}(1-4t)$. При $t=\tfrac14$ эта координата меняет
+знак. Это видно на рисунке~\ref{fig:item2-x2}, а на фазовом портрете
+в тот же момент траектория пересекает горизонтальную ось.
+
+Для ненулевого начального состояния хотя бы один из коэффициентов
+$\alpha,\beta$ отличен от нуля. Если $\beta=0$, то
+$|x_2(t)|=|\alpha|e^{3t}\to+\infty$. Если $\beta\ne0$, то
+$|\alpha+t\beta|\to+\infty$, поэтому $|x_2(t)|\to+\infty$ и в этом случае.
+Значит, все ненулевые траектории неограниченны при $t\ge0$.
+Единственная ограниченная траектория --- равновесие $x(t)\equiv0$.
+Тип фазового портрета --- \textbf{неустойчивый узел с одним
+собственным направлением}.
+
+\subsection{Пункт 3. Неустойчивая система с траекторией, сходящейся к нулю}
+
+Нужно построить такую матрицу $A$, чтобы система $\dot x(t)=Ax(t)$
+была неустойчивой, а при $x(0)=v_1$ выполнялось условие
+\[
+\lim_{t\to+\infty}\lVert x(t)\rVert_2=0.
+\]
+То есть если точка начинает движение из положения $v_1$,
+то расстояние от неё до начала координат стремится к нулю.
+
+\subsubsection*{Построение матрицы}
+
+Запишем решение системы $x(t)=e^{At}x(0)$. Возьмём $v_1$ и $v_2$
+за собственные векторы матрицы $A$. Как показано в пункте~1, если
+$Av_i=\lambda_i v_i$, то при старте из $v_i$ получаем
+\[
+x(t)=e^{At}v_i=e^{\lambda_i t}v_i.
+\]
+Поэтому при $x(0)=v_1$ расстояние до начала координат равно
+$e^{\lambda_1t}\lVert v_1\rVert_2$. Чтобы оно стремилось к нулю,
+возьмём $\lambda_1=-1$. Для неустойчивости достаточно получить
+одну неограниченную траекторию. Возьмём $\lambda_2=1$, тогда
+при старте из $v_2$ расстояние будет расти как $e^t$.
+
+Составим матрицу $B=[\,v_1\ \ v_2\,]$ из выбранных векторов.
+Её определитель равен $1\cdot2-1\cdot1=1$, поэтому $B$ обратима.
+Из равенств $Av_1=-v_1$ и $Av_2=v_2$ получаем
+\[
+AB=[\,-v_1\ \ v_2\,]=\begin{pmatrix}-1&1\\-1&2\end{pmatrix}.
+\]
+Умножим это равенство справа на $B^{-1}$ и найдём $A$.
+\begin{equation}\label{eq:item3-matrix}
+A=\begin{pmatrix}-1&1\\-1&2\end{pmatrix}
+  \begin{pmatrix}2&-1\\-1&1\end{pmatrix}
+ =\begin{pmatrix}-3&2\\-4&3\end{pmatrix}.
+\end{equation}
+
+\subsubsection*{Проверка собственных чисел и векторов}
+
+Найдём характеристический многочлен полученной матрицы.
+\[
+\det(A-\lambda I)
+ =(-3-\lambda)(3-\lambda)-2\cdot(-4)
+ =\lambda^2-9+8=\lambda^2-1.
+\]
+Из уравнения $\lambda^2-1=0$ получаем $\lambda_1=-1$ и
+$\lambda_2=1$. Мы имеем два различных собственных значения кратности 1, поэтому каждому соответствует
+ровно одно собственное направление. Проверим действие $A$ на $v_1$ и $v_2$.
+\begin{align*}
+Av_1&=\begin{pmatrix}-3&2\\-4&3\end{pmatrix}\columnvec{1}{1}
+     =\columnvec{-1}{-1}=-v_1,\\
+Av_2&=\begin{pmatrix}-3&2\\-4&3\end{pmatrix}\columnvec{1}{2}
+     =\columnvec{1}{2}=v_2.
+\end{align*}
+Значит, собственные векторы для $\lambda_1=-1$ имеют вид $sv_1$,
+а для $\lambda_2=1$ --- вид $sv_2$, где $s\in\mathbb R$ и $s\ne0$.
+У каждого собственного числа алгебраическая и геометрическая
+кратности равны $1$. Поэтому обе жордановы цепочки имеют длину $1$,
+и обобщённых собственных векторов порядка выше первого нет.
+
+\subsubsection*{Проверка условий пункта}
+
+При $x(0)=v_1$ получаем $x(t)=e^{-t}v_1$. Тогда
+\[
+\lVert x(t)\rVert_2=\sqrt{1^2+1^2}\,e^{-t}
+                  =\sqrt2\,e^{-t}\xrightarrow[t\to+\infty]{}0.
+\]
+При $x(0)=v_2$ получаем $x(t)=e^t v_2$. В этом случае
+\[
+\lVert x(t)\rVert_2=\sqrt{1^2+2^2}\,e^t
+                  =\sqrt5\,e^t\xrightarrow[t\to+\infty]{}+\infty.
+\]
+При старте из $\varepsilon v_2$ для любого $\varepsilon>0$ расстояние
+также растёт без ограничения. Значит, точки сколь угодно близко
+к началу координат могут уйти от него сколь угодно далеко.
+Таким образом, система с матрицей \eqref{eq:item3-matrix}
+неустойчива, а траектория из $v_1$ сходится к нулю.
+
+\subsubsection*{Моделирование}
+
+Векторы $v_1$ и $v_2$ образуют базис, поэтому любое начальное положение
+можно записать как $x(0)=c_1v_1+c_2v_2$. Тогда
+\[
+x(t)=e^{At}(c_1v_1+c_2v_2)=c_1e^{-t}v_1+c_2e^t v_2.
+\]
+Обозначим $x(0)=(p,q)^{\mathsf T}$. Подставим координаты $v_1$ и $v_2$
+в равенство для $x(0)$ и получим
+\[
+\begin{cases}
+p=c_1+c_2,\\
+q=c_1+2c_2.
+\end{cases}
+\]
+Вычтем первое уравнение из второго и получим $c_2=q-p$.
+Тогда $c_1=p-c_2=2p-q$. Запишем решение по координатам.
+\begin{equation}\label{eq:item3-components}
+\begin{cases}
+x_1(t)=c_1e^{-t}+c_2e^t,\\
+x_2(t)=c_1e^{-t}+2c_2e^t.
+\end{cases}
+\end{equation}
+
+Возьмём пять разных ненулевых начальных положений из
+таблицы~\ref{tab:item3-starts}. Первые два, $v_1$ и $v_2$,
+лежат на собственных направлениях.
+
+\begin{table}[!htbp]
+\centering
+\caption{Начальные положения и коэффициенты решения}
+\label{tab:item3-starts}
+\begin{tabular}{|c|c|r|r|}
+\hline
+№ & $x(0)=(p,q)^{\mathsf T}$ & $c_1$ & $c_2$ \\ \hline
+1 & $(1,1)^{\mathsf T}$                 & $1$           & $0$           \\ \hline
+2 & $(1,2)^{\mathsf T}$                 & $0$           & $1$           \\ \hline
+3 & $(3,4)^{\mathsf T}$                 & $2$           & $1$           \\ \hline
+4 & $(1,0)^{\mathsf T}$                 & $2$           & $-1$          \\ \hline
+5 & $\bigl(-2,-\tfrac52\bigr)^{\mathsf T}$ & $-\tfrac32$ & $-\tfrac12$   \\ \hline
+\end{tabular}
+\end{table}
+
+Вычислим координаты по формулам \eqref{eq:item3-components}
+на отрезке $0\le t\le 1{,}5$ с шагом $0{,}01$. На
+рисунках~\ref{fig:item3-x1} и~\ref{fig:item3-x2} показано, как
+координаты меняются со временем. На рисунке~\ref{fig:item3-phase}
+для каждого момента $t$ откладываем точку $(x_1(t),x_2(t))$.
+Пустыми кружками отмечены начальные положения, стрелками показано
+направление движения.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{item3_x1.pdf}
+\caption{Изменение координаты $x_1$ для пяти начальных положений}
+\label{fig:item3-x1}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{item3_x2.pdf}
+\caption{Изменение координаты $x_2$ для пяти начальных положений}
+\label{fig:item3-x2}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.83\linewidth]{item3_phase.pdf}
+\caption{Фазовые траектории для пяти начальных положений}
+\label{fig:item3-phase}
+\end{figure}
+\FloatBarrier
+
+Отдельно построим траектории для $x(0)=v_1$ и $x(0)=-v_1$.
+Обе лежат на прямой $x_2=x_1$ по разные стороны от начала координат.
+В обоих случаях $p=q$, поэтому $c_2=0$ и остаётся только слагаемое
+$c_1e^{-t}v_1$. Для этих графиков возьмём отрезок $0\le t\le5$
+с тем же шагом $0{,}01$, чтобы было видно, как обе координаты
+приближаются к нулю. Графики координат приведены на
+рисунках~\ref{fig:item3-stable-x1} и~\ref{fig:item3-stable-x2},
+а фазовые траектории --- на рисунке~\ref{fig:item3-stable-phase}.
+Код построения всех рисунков приведён в приложении~А.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{item3_stable_x1.pdf}
+\caption{Изменение координаты $x_1$ для траекторий, сходящихся к нулю}
+\label{fig:item3-stable-x1}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{item3_stable_x2.pdf}
+\caption{Изменение координаты $x_2$ для траекторий, сходящихся к нулю}
+\label{fig:item3-stable-x2}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.77\linewidth]{item3_stable_phase.pdf}
+\caption{Фазовые траектории, сходящиеся к началу координат}
+\label{fig:item3-stable-phase}
+\end{figure}
+\FloatBarrier
+
+\subsubsection*{Вывод по пункту 3}
+
+Если начальная точка лежит на прямой $x_2=x_1$, то $p=q$ и
+$c_2=q-p=0$. В решении остаётся только слагаемое $c_1e^{-t}v_1$,
+поэтому точка приближается к началу координат. На
+рисунке~\ref{fig:item3-stable-phase} это видно для стартов
+из $v_1$ и $-v_1$.
+
+При $c_2\ne0$ слагаемое $c_2e^tv_2$ растёт по длине, а слагаемое
+$c_1e^{-t}v_1$ стремится к нулю. Поэтому такие траектории
+удаляются от начала координат. В частности, траектория из $v_2$
+на рисунке~\ref{fig:item3-phase} идёт от начала координат
+по прямой $x_2=2x_1$.
+
+Таким образом, вдоль направления $v_1$ точка движется к началу
+координат, а вдоль направления $v_2$ --- от него.
+Тип фазового портрета --- \textbf{седло}.
+
+\FloatBarrier
+\subsection{Пункт 4. Устойчивый фокус}
+
+В этом пункте нужно построить асимптотически устойчивую систему
+$\dot x=Ax$. Вещественная матрица $A$ должна иметь собственные
+векторы вида $v_1\pm i v_2$. Обозначим их
+\[
+\omega_1=v_1+i v_2=\columnvec{1+i}{1+2i},\qquad
+\omega_2=v_1-i v_2=\columnvec{1-i}{1-2i}.
+\]
+
+\subsubsection*{Выбор собственных значений}
+
+По определению собственного вектора нам нужны равенства
+\[
+A\omega_1=\lambda_1\omega_1,\qquad
+A\omega_2=\lambda_2\omega_2.
+\]
+Если два выражения равны, то их комплексно-сопряжённые тоже равны.
+Возьмём сопряжение первого равенства:
+\[
+\overline A\,\overline{\omega_1}
+=\overline{\lambda_1}\,\overline{\omega_1}.
+\]
+Так как $A$ вещественная, $\overline A=A$. Кроме того,
+$\overline{\omega_1}=\omega_2$. Значит,
+$A\omega_2=\overline{\lambda_1}\omega_2$. Сравниваем с
+$A\omega_2=\lambda_2\omega_2$. Поскольку $\omega_2\ne0$,
+получаем $\lambda_2=\overline{\lambda_1}$. Поэтому запишем
+\[
+\lambda_1=a+bi,\qquad \lambda_2=a-bi,\qquad a,b\in\mathbb R.
+\]
+
+Для каждого собственного вектора $A^k\omega_j=\lambda_j^k\omega_j$.
+Подставим это в ряд матричной экспоненты:
+\[
+e^{At}\omega_j
+=\sum_{k=0}^{\infty}\frac{t^k A^k\omega_j}{k!}
+=\sum_{k=0}^{\infty}\frac{(\lambda_j t)^k}{k!}\omega_j
+=e^{\lambda_j t}\omega_j,\qquad j=1,2.
+\]
+Рассмотрим $e^{\lambda_1t}=e^{at}e^{ibt}$. Разложим $e^{ibt}$
+в ряд и соберём отдельно слагаемые с чётными и нечётными степенями $i$:
+\begin{align*}
+e^{ibt}
+ &=1+ibt-\frac{(bt)^2}{2!}-i\frac{(bt)^3}{3!}
+     +\frac{(bt)^4}{4!}+i\frac{(bt)^5}{5!}+\cdots\\
+ &=\left(1-\frac{(bt)^2}{2!}+\frac{(bt)^4}{4!}-\cdots\right)\\
+ &\quad+i\left(bt-\frac{(bt)^3}{3!}+\frac{(bt)^5}{5!}-\cdots\right)\\
+ &=\cos(bt)+i\sin(bt).
+\end{align*}
+В первой скобке получился ряд косинуса, во второй --- ряд синуса.
+Ряд экспоненты сходится абсолютно, поэтому так сгруппировать
+слагаемые можно. Для второго значения аналогично получаем
+$e^{-ibt}=\cos(bt)-i\sin(bt)$. Тогда
+\[
+|e^{\lambda_1t}|=|e^{\lambda_2t}|
+=\sqrt{e^{2at}\bigl(\cos^2(bt)+\sin^2(bt)\bigr)}=e^{at}.
+\]
+
+Запишем $\omega_1$ и $\omega_2$ столбцами матрицы $B$:
+\[
+B=[\,\omega_1\ \ \omega_2\,]
+=\begin{pmatrix}1+i&1-i\\1+2i&1-2i\end{pmatrix}.
+\]
+Вычислим её определитель:
+\[
+\det B=(1+i)(1-2i)-(1-i)(1+2i)
+=(3-i)-(3+i)=-2i\ne0.
+\]
+Значит, $\omega_1$ и $\omega_2$ линейно независимы и образуют
+базис $\mathbb C^2$. Любое вещественное начальное положение
+можно представить их линейной комбинацией с комплексными
+коэффициентами. По линейности решение будет такой же комбинацией
+$e^{\lambda_1t}\omega_1$ и $e^{\lambda_2t}\omega_2$.
+
+Чтобы обе экспоненты стремились к нулю, выберем $a<0$.
+Параметр $b$ на затухание экспонент не влияет. Возьмём $b\ne0$,
+чтобы получить два различных собственных значения с ненулевой
+мнимой частью. Пусть $a=-1$, $b=1$. Тогда $\lambda_1=-1+i$,
+$\lambda_2=-1-i$.
+
+\subsubsection*{Построение матрицы}
+
+Построим $A$ из равенств $A\omega_1=\lambda_1\omega_1$ и
+$A\omega_2=\lambda_2\omega_2$. Первый столбец $AB$ равен
+$\lambda_1\omega_1$. Вычислим его координаты:
+\[
+(-1+i)(1+i)=-2,\qquad
+(-1+i)(1+2i)=-1-2i+i+2i^2=-3-i.
+\]
+Второй столбец $\lambda_2\omega_2$ сопряжён с первым. Получаем
+\[
+AB=[\,\lambda_1\omega_1\ \ \lambda_2\omega_2\,]
+=\begin{pmatrix}-2&-2\\-3-i&-3+i\end{pmatrix}.
+\]
+Так как $\det B=-2i$, обратная матрица равна
+\[
+B^{-1}=\frac{1}{-2i}\begin{pmatrix}1-2i&-1+i\\-1-2i&1+i\end{pmatrix}
+=\frac{i}{2}\begin{pmatrix}1-2i&-1+i\\-1-2i&1+i\end{pmatrix}.
+\]
+Умножим $AB$ справа на $B^{-1}$:
+\begin{equation}\label{eq:item4-matrix}
+\begin{aligned}
+A=(AB)B^{-1}
+&=\frac{i}{2}\begin{pmatrix}-2&-2\\-3-i&-3+i\end{pmatrix}
+   \begin{pmatrix}1-2i&-1+i\\-1-2i&1+i\end{pmatrix}\\
+&=\frac{i}{2}\begin{pmatrix}8i&-4i\\10i&-4i\end{pmatrix}
+ =\begin{pmatrix}-4&2\\-5&2\end{pmatrix}.
+\end{aligned}
+\end{equation}
+
+\subsubsection*{Проверка матрицы}
+
+Проверим, что у полученной матрицы нужные собственные значения
+и векторы. Сначала вычислим характеристический многочлен:
+\[
+\det(A-\lambda I)
+=(-4-\lambda)(2-\lambda)+10
+=\lambda^2+2\lambda+2=(\lambda+1)^2+1.
+\]
+Приравняем его к нулю. Из $(\lambda+1)^2=-1$ получаем
+$\lambda_1=-1+i$ и $\lambda_2=-1-i$. Оба корня различны,
+и у каждого алгебраическая кратность равна $1$.
+
+Теперь умножим $A$ на $\omega_1$ и $\omega_2$:
+\begin{align*}
+A\omega_1
+ &=\columnvec{-4(1+i)+2(1+2i)}{-5(1+i)+2(1+2i)}
+   =\columnvec{-2}{-3-i}=(-1+i)\omega_1,\\
+A\omega_2
+ &=\columnvec{-4(1-i)+2(1-2i)}{-5(1-i)+2(1-2i)}
+   =\columnvec{-2}{-3+i}=(-1-i)\omega_2.
+\end{align*}
+Значит, матрица имеет обе нужные собственные пары.
+Каждому простому собственному значению соответствует одно
+собственное направление. Поэтому все собственные векторы ---
+это ненулевые комплексные кратные $\omega_1$ или $\omega_2$.
+Обобщённых собственных векторов порядка выше первого нет,
+так как оба собственных значения простые.
+
+\subsubsection*{Общее решение и устойчивость}
+
+Векторы $v_1$ и $v_2$ образуют базис плоскости. Запишем любое
+вещественное начальное положение как $x(0)=c_1v_1+c_2v_2$,
+где $c_1,c_2\in\mathbb R$. Из равенств
+$\omega_1+\omega_2=2v_1$ и $\omega_1-\omega_2=2iv_2$ получаем
+\[
+v_1=\frac{\omega_1+\omega_2}{2},\qquad
+v_2=\frac{\omega_1-\omega_2}{2i}.
+\]
+Подставим эти выражения в $x(0)$:
+\begin{align*}
+x(0)&=\frac{c_1}{2}(\omega_1+\omega_2)
+        +\frac{c_2}{2i}(\omega_1-\omega_2)\\
+    &=\frac{c_1-ic_2}{2}\omega_1
+        +\frac{c_1+ic_2}{2}\omega_2.
+\end{align*}
+Теперь подставим $x(0)$ в формулу $x(t)=e^{At}x(0)$.
+По линейности получаем
+\begin{align*}
+x(t)&=\frac{c_1-ic_2}{2}e^{At}\omega_1
+       +\frac{c_1+ic_2}{2}e^{At}\omega_2\\
+    &=\frac{c_1-ic_2}{2}e^{(-1+i)t}\omega_1
+       +\frac{c_1+ic_2}{2}e^{(-1-i)t}\omega_2\\
+    &=\frac{e^{-t}}{2}\Bigl[
+       (c_1-ic_2)(\cos t+i\sin t)(v_1+i v_2)\\
+    &\qquad\qquad
+       +(c_1+ic_2)(\cos t-i\sin t)(v_1-i v_2)\Bigr].
+\end{align*}
+Два слагаемых в скобках сопряжены. При сложении их части с $i$
+сокращаются, а вещественные части складываются. В первом
+слагаемом раскрываем первые две скобки:
+\[
+(c_1-ic_2)(\cos t+i\sin t)
+=(c_1\cos t+c_2\sin t)+i(c_1\sin t-c_2\cos t).
+\]
+Умножим результат на $v_1+i v_2$. Вещественная часть получится
+из произведения вещественных частей и из произведения двух
+слагаемых с $i$. Во втором произведении $i^2=-1$, поэтому
+получаем $(c_1\cos t+c_2\sin t)v_1-(c_1\sin t-c_2\cos t)v_2$.
+С учётом второго слагаемого итоговое решение имеет вид
+\begin{equation}\label{eq:item4-solution}
+\begin{aligned}
+x(t)=e^{-t}\bigl[
+ &(c_1\cos t+c_2\sin t)v_1\\
+ &+(-c_1\sin t+c_2\cos t)v_2\bigr].
+\end{aligned}
+\end{equation}
+
+Синус и косинус ограничены, а $e^{-t}$ стремится к нулю.
+Поэтому решение из любого начального положения сходится
+к началу координат. Если начальная точка близка к нулю,
+то $c_1$ и $c_2$ малы, поскольку это координаты точки
+в одном и том же фиксированном базисе. Синус, косинус и
+$e^{-t}$ по величине не превосходят единицы при $t\ge0$,
+поэтому оба коэффициента при $v_1$ и $v_2$ в решении остаются
+малыми. Значит, начало координат асимптотически устойчиво.
+
+\subsubsection*{Моделирование}
+
+Пусть $x(0)=(p,q)^{\mathsf T}$. Подставим координаты
+$v_1=(1,1)^{\mathsf T}$ и $v_2=(1,2)^{\mathsf T}$ в начальное
+положение. Из $p=c_1+c_2$ и $q=c_1+2c_2$ получаем
+$c_2=q-p$ и $c_1=2p-q$. Подставим их в \eqref{eq:item4-solution}
+и запишем решение по координатам:
+\begin{equation}\label{eq:item4-components}
+\begin{aligned}
+x_1(t)&=e^{-t}\bigl(p\cos t+(2q-3p)\sin t\bigr),\\
+x_2(t)&=e^{-t}\bigl(q\cos t+(3q-5p)\sin t\bigr).
+\end{aligned}
+\end{equation}
+
+Для графиков нужны вещественные начальные положения.
+У матрицы $A$ оба собственных значения невещественные, поэтому
+ненулевых вещественных собственных векторов у неё нет. В качестве
+первых двух стартов возьмём $v_1$ и $v_2$ --- вещественную и мнимую
+части $\omega_1$. Все пять стартов указаны в
+таблице~\ref{tab:item4-starts}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Начальные положения для системы из пункта 4}
+\label{tab:item4-starts}
+\begin{tabular}{|c|r|r|}
+\hline
+Номер траектории & $p=x_1(0)$ & $q=x_2(0)$ \\ \hline
+1 & 1 & 1 \\ \hline
+2 & 1 & 2 \\ \hline
+3 & $-2$ & $-3$ \\ \hline
+4 & 0 & 1 \\ \hline
+5 & 0 & $-1$ \\ \hline
+\end{tabular}
+\end{table}
+
+Вычислим координаты по формулам \eqref{eq:item4-components}
+при $0\le t\le7$ с шагом $0{,}01$. На
+рисунках~\ref{fig:item4-x1} и~\ref{fig:item4-x2} показано,
+как координаты меняются со временем. Фазовые траектории
+приведены на рисунке~\ref{fig:item4-phase}. Кружки отмечают
+начальные положения, стрелки показывают направление движения.
+Код построения приведён в приложении~А.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{item4_x1.pdf}
+\caption{Изменение координаты $x_1$ для пяти начальных положений}
+\label{fig:item4-x1}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{item4_x2.pdf}
+\caption{Изменение координаты $x_2$ для пяти начальных положений}
+\label{fig:item4-x2}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.77\linewidth]{item4_phase.pdf}
+\caption{Фазовые траектории системы из пункта 4}
+\label{fig:item4-phase}
+\end{figure}
+\FloatBarrier
+
+\subsubsection*{Вывод по пункту 4}
+
+На рисунках~\ref{fig:item4-x1} и~\ref{fig:item4-x2} видно,
+как затухают колебания обеих координат. В формулах
+\eqref{eq:item4-components} колебания получаются из-за синуса
+и косинуса, а затухание даёт множитель $e^{-t}$.
+
+На фазовом портрете (рисунок~\ref{fig:item4-phase}) точки
+движутся по часовой стрелке и закручиваются к началу координат.
+Например, из точки $(0,1)^{\mathsf T}$ движение начинается вправо,
+поскольку $A(0,1)^{\mathsf T}=(2,2)^{\mathsf T}$ и первая
+координата скорости положительна. Тип фазового портрета ---
+\textbf{устойчивый фокус}.
+
+\FloatBarrier
+\subsection{Пункт 5. Неустойчивый фокус}
+
+Нужно построить неустойчивую систему $\dot x=Ax$ с теми же
+собственными векторами, что в пункте~4:
+\[
+\omega_1=v_1+iv_2=\columnvec{1+i}{1+2i},\qquad
+\omega_2=v_1-iv_2=\columnvec{1-i}{1-2i}.
+\]
+
+\subsubsection*{Выбор собственных значений}
+
+В пункте~4 показано, что для вещественной матрицы $A$
+собственные значения этих векторов сопряжены:
+$\lambda_{1,2}=a\pm bi$. При этом
+\[
+e^{\lambda_{1,2}t}
+=e^{at}\bigl(\cos(bt)\pm i\sin(bt)\bigr).
+\]
+Теперь выберем $a=1$, чтобы множитель $e^{at}$ рос,
+и оставим $b=1$. Получим $\lambda_1=1+i$, $\lambda_2=1-i$.
+Неустойчивость для вещественных начальных положений проверим
+после записи общего решения.
+
+\subsubsection*{Построение матрицы}
+
+Матрицы $B=[\,\omega_1\ \ \omega_2\,]$ и $B^{-1}$ остаются
+теми же, что в пункте~4. Из $A\omega_j=\lambda_j\omega_j$ получаем
+\[
+\begin{aligned}
+AB&=\begin{pmatrix}
+(1+i)(1+i)&(1-i)(1-i)\\
+(1+i)(1+2i)&(1-i)(1-2i)
+\end{pmatrix}\\
+&=\begin{pmatrix}2i&-2i\\-1+3i&-1-3i\end{pmatrix}.
+\end{aligned}
+\]
+Тогда
+\begin{equation}\label{eq:item5-matrix}
+\begin{aligned}
+A=(AB)B^{-1}
+&=\frac{i}{2}
+\begin{pmatrix}2i&-2i\\-1+3i&-1-3i\end{pmatrix}
+\begin{pmatrix}1-2i&-1+i\\-1-2i&1+i\end{pmatrix}\\
+&=\frac{i}{2}\begin{pmatrix}4i&-4i\\10i&-8i\end{pmatrix}
+=\begin{pmatrix}-2&2\\-5&4\end{pmatrix}.
+\end{aligned}
+\end{equation}
+
+\subsubsection*{Проверка матрицы}
+
+Найдём характеристический многочлен:
+\[
+\det(A-\lambda I)
+=(-2-\lambda)(4-\lambda)+10
+=\lambda^2-2\lambda+2=(\lambda-1)^2+1.
+\]
+Из $(\lambda-1)^2=-1$ получаем $\lambda_1=1+i$,
+$\lambda_2=1-i$. Проверим собственные векторы:
+\begin{align*}
+A\omega_1
+&=\columnvec{-2(1+i)+2(1+2i)}{-5(1+i)+4(1+2i)}
+=\columnvec{2i}{-1+3i}=(1+i)\omega_1,\\
+A\omega_2
+&=\columnvec{-2(1-i)+2(1-2i)}{-5(1-i)+4(1-2i)}
+=\columnvec{-2i}{-1-3i}=(1-i)\omega_2.
+\end{align*}
+Значит, получены нужные собственные значения и векторы.
+Все собственные векторы --- ненулевые комплексные кратные
+$\omega_1$ или $\omega_2$. У каждого собственного числа
+алгебраическая и геометрическая кратности равны~1.
+Обе жордановы цепочки имеют длину~1, поэтому обобщённых
+собственных векторов порядка выше первого нет.
+
+\subsubsection*{Общее решение и проверка неустойчивости}
+
+Для любого вещественного начального положения используем
+разложение из пункта~4:
+\[
+x(0)=c_1v_1+c_2v_2
+=\frac{c_1-ic_2}{2}\omega_1+\frac{c_1+ic_2}{2}\omega_2,
+\qquad c_1,c_2\in\mathbb R.
+\]
+Тогда
+\begin{align*}
+x(t)&=\frac{c_1-ic_2}{2}e^{(1+i)t}\omega_1
+     +\frac{c_1+ic_2}{2}e^{(1-i)t}\omega_2\\
+&=\frac{e^t}{2}\Bigl[
+(c_1-ic_2)(\cos t+i\sin t)(v_1+iv_2)\\
+&\qquad\qquad
++(c_1+ic_2)(\cos t-i\sin t)(v_1-iv_2)\Bigr].
+\end{align*}
+Раскрытие скобок такое же, как в пункте~4; меняется только
+множитель $e^{-t}$ на $e^t$. Получаем
+\begin{equation}\label{eq:item5-solution}
+\begin{aligned}
+x(t)=e^t\bigl[
+&(c_1\cos t+c_2\sin t)v_1\\
+&+(-c_1\sin t+c_2\cos t)v_2\bigr].
+\end{aligned}
+\end{equation}
+
+При $t=2\pi n$, где $n=0,1,2,\ldots$, синус равен нулю,
+а косинус --- единице. Поэтому
+\[
+x(2\pi n)=e^{2\pi n}(c_1v_1+c_2v_2)=e^{2\pi n}x(0).
+\]
+Если $x(0)\ne0$, то в эти моменты расстояние до начала координат
+растёт без границ. Это верно и для сколь угодно малого ненулевого
+начального положения, поэтому система неустойчива.
+Ненулевых ограниченных траекторий нет. При $x(0)=0$ точка
+остаётся в начале координат, но это равновесие неустойчиво.
+
+\subsubsection*{Моделирование}
+
+Для $x(0)=(p,q)^{\mathsf T}$ коэффициенты остаются прежними:
+$c_1=2p-q$, $c_2=q-p$. Подставим координаты $v_1,v_2$
+в \eqref{eq:item5-solution}:
+\begin{equation}\label{eq:item5-components}
+\begin{aligned}
+x_1(t)&=e^t\bigl[(c_1+c_2)\cos t+(c_2-c_1)\sin t\bigr]\\
+      &=e^t\bigl[p\cos t+(2q-3p)\sin t\bigr],\\
+x_2(t)&=e^t\bigl[(c_1+2c_2)\cos t+(c_2-2c_1)\sin t\bigr]\\
+      &=e^t\bigl[q\cos t+(3q-5p)\sin t\bigr].
+\end{aligned}
+\end{equation}
+
+Возьмём те же пять начальных положений, что в пункте~4
+(таблица~\ref{tab:item4-starts}): $v_1$, $v_2$,
+$(-2,-3)^{\mathsf T}$, $(0,1)^{\mathsf T}$ и $(0,-1)^{\mathsf T}$.
+Ненулевых вещественных собственных векторов у матрицы нет,
+поэтому первые два старта снова выбираем по вещественной
+и мнимой частям $\omega_1$.
+
+Вычислим координаты по формулам \eqref{eq:item5-components}
+при $0\le t\le3{,}5$ с шагом $0{,}01$
+(рисунки~\ref{fig:item5-x1}--\ref{fig:item5-phase}).
+Этот отрезок позволяет рассмотреть движение до того,
+как координаты станут слишком большими. Цвета и обозначения
+те же, что в пункте~4. Код приведён в приложении~А.
+Отдельных графиков устойчивых траекторий здесь нет,
+поскольку таких траекторий у системы нет.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{item5_x1.pdf}
+\caption{Изменение координаты $x_1$ для системы из пункта 5}
+\label{fig:item5-x1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{item5_x2.pdf}
+\caption{Изменение координаты $x_2$ для системы из пункта 5}
+\label{fig:item5-x2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.64\linewidth]{item5_phase.pdf}
+\caption{Фазовые траектории системы из пункта 5}
+\label{fig:item5-phase}
+\end{figure}
+\FloatBarrier
+
+\subsubsection*{Вывод по пункту 5}
+
+По сравнению с пунктом~4 множитель $e^{-t}$ сменился на $e^t$.
+Поэтому колебания теперь нарастают, а их частота осталась прежней.
+На фазовом портрете траектории раскручиваются по часовой стрелке.
+Тип фазового портрета --- \textbf{неустойчивый фокус}.
+
+Отдельная координата может уменьшаться или проходить через ноль,
+но это не означает сходимость всей траектории к началу координат:
+через каждые $2\pi$ единиц времени точка возвращается на тот же
+луч, увеличивая расстояние до нуля в $e^{2\pi}$ раз.
+
+\FloatBarrier
+\subsection{Пункт 6. Устойчивая система без асимптотической устойчивости}
+
+Нужно построить систему, которая устойчива, но не является
+асимптотически устойчивой. Собственные векторы матрицы $A$
+должны быть теми же, что в пункте~4:
+\[
+\omega_1=v_1+iv_2=\columnvec{1+i}{1+2i},\qquad
+\omega_2=v_1-iv_2=\columnvec{1-i}{1-2i}.
+\]
+
+\subsubsection*{Выбор собственных значений}
+
+Как показано в пункте~4, собственные значения имеют вид
+$\lambda_{1,2}=a\pm bi$, а
+\[
+e^{\lambda_{1,2}t}=e^{at}\bigl(\cos(bt)\pm i\sin(bt)\bigr).
+\]
+Выберем $a=0$, чтобы множитель $e^{at}=1$ не давал ни роста,
+ни затухания, и оставим $b=1$. Тогда $\lambda_1=i$,
+$\lambda_2=-i$. Проверим устойчивость по общему решению.
+
+\subsubsection*{Построение матрицы}
+
+Используем те же $B=[\,\omega_1\ \ \omega_2\,]$ и $B^{-1}$,
+что в пункте~4. Из $A\omega_1=i\omega_1$ и
+$A\omega_2=-i\omega_2$ получаем
+\[
+AB=\begin{pmatrix}
+i(1+i)&-i(1-i)\\
+i(1+2i)&-i(1-2i)
+\end{pmatrix}
+=\begin{pmatrix}-1+i&-1-i\\-2+i&-2-i\end{pmatrix}.
+\]
+Тогда
+\begin{equation}\label{eq:item6-matrix}
+\begin{aligned}
+A=(AB)B^{-1}
+&=\frac{i}{2}
+\begin{pmatrix}-1+i&-1-i\\-2+i&-2-i\end{pmatrix}
+\begin{pmatrix}1-2i&-1+i\\-1-2i&1+i\end{pmatrix}\\
+&=\frac{i}{2}\begin{pmatrix}6i&-4i\\10i&-6i\end{pmatrix}
+=\begin{pmatrix}-3&2\\-5&3\end{pmatrix}.
+\end{aligned}
+\end{equation}
+
+\subsubsection*{Проверка матрицы}
+
+Найдём характеристический многочлен:
+\[
+\det(A-\lambda I)
+=(-3-\lambda)(3-\lambda)+10
+=\lambda^2-9+10=\lambda^2+1.
+\]
+Из $\lambda^2=-1$ получаем $\lambda_1=i$, $\lambda_2=-i$.
+Проверим собственные векторы:
+\begin{align*}
+A\omega_1
+&=\columnvec{-3(1+i)+2(1+2i)}{-5(1+i)+3(1+2i)}
+=\columnvec{-1+i}{-2+i}=i\omega_1,\\
+A\omega_2
+&=\columnvec{-3(1-i)+2(1-2i)}{-5(1-i)+3(1-2i)}
+=\columnvec{-1-i}{-2-i}=-i\omega_2.
+\end{align*}
+Значит, получены нужные собственные значения и векторы.
+Все собственные векторы --- ненулевые комплексные кратные
+$\omega_1$ или $\omega_2$. У каждого собственного числа
+алгебраическая и геометрическая кратности равны~1.
+Обе жордановы цепочки имеют длину~1, поэтому обобщённых
+собственных векторов порядка выше первого нет.
+
+\subsubsection*{Общее решение и проверка устойчивости}
+
+Используем разложение начального положения из пункта~4:
+\[
+x(0)=c_1v_1+c_2v_2
+=\frac{c_1-ic_2}{2}\omega_1+\frac{c_1+ic_2}{2}\omega_2,
+\qquad c_1,c_2\in\mathbb R.
+\]
+Тогда
+\begin{align*}
+x(t)&=\frac{c_1-ic_2}{2}e^{it}\omega_1
+     +\frac{c_1+ic_2}{2}e^{-it}\omega_2\\
+&=\frac12\Bigl[
+(c_1-ic_2)(\cos t+i\sin t)(v_1+iv_2)\\
+&\qquad\qquad+(c_1+ic_2)(\cos t-i\sin t)(v_1-iv_2)\Bigr].
+\end{align*}
+Раскрытие скобок такое же, как в пункте~4. Получаем
+\begin{equation}\label{eq:item6-solution}
+\begin{aligned}
+x(t)={}&(c_1\cos t+c_2\sin t)v_1\\
+       &+(-c_1\sin t+c_2\cos t)v_2.
+\end{aligned}
+\end{equation}
+
+Если $x(0)=(p,q)^{\mathsf T}$ близко к нулю, то
+$c_1=2p-q$ и $c_2=q-p$ тоже малы.
+Синус и косинус по величине не превосходят единицы, поэтому
+оба коэффициента при $v_1,v_2$ остаются малыми при всех $t\ge0$.
+Значит, точка остаётся близко к началу координат, и система устойчива.
+
+Однако при $t=2\pi n$, где $n=0,1,2,\ldots$, получаем
+\[
+x(2\pi n)=c_1v_1+c_2v_2=x(0).
+\]
+При любом ненулевом начальном положении точка возвращается
+в него через каждые $2\pi$ единиц времени и не стремится к нулю.
+Поэтому система не является асимптотически устойчивой.
+
+\subsubsection*{Моделирование}
+
+Для $x(0)=(p,q)^{\mathsf T}$ по-прежнему
+$c_1=2p-q$, $c_2=q-p$. Из \eqref{eq:item6-solution} получаем
+\begin{equation}\label{eq:item6-components}
+\begin{aligned}
+x_1(t)&=(c_1+c_2)\cos t+(c_2-c_1)\sin t\\
+      &=p\cos t+(2q-3p)\sin t,\\
+x_2(t)&=(c_1+2c_2)\cos t+(c_2-2c_1)\sin t\\
+      &=q\cos t+(3q-5p)\sin t.
+\end{aligned}
+\end{equation}
+
+Возьмём пять начальных положений из таблицы~\ref{tab:item6-starts}.
+Как в пункте~4, ненулевых вещественных собственных векторов нет,
+поэтому первые два старта --- $v_1$ и $v_2$, вещественная
+и мнимая части $\omega_1$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Начальные положения и коэффициенты решения в пункте 6}
+\label{tab:item6-starts}
+\begin{tabular}{|c|c|r|r|}
+\hline
+№ & $x(0)=(p,q)^{\mathsf T}$ & $c_1$ & $c_2$ \\ \hline
+1 & $(1,1)^{\mathsf T}$ & $1$ & $0$ \\ \hline
+2 & $(1,2)^{\mathsf T}$ & $0$ & $1$ \\ \hline
+3 & $(2,3)^{\mathsf T}$ & $1$ & $1$ \\ \hline
+4 & $(3,4)^{\mathsf T}$ & $2$ & $1$ \\ \hline
+5 & $(0,2)^{\mathsf T}$ & $-2$ & $2$ \\ \hline
+\end{tabular}
+\end{table}
+
+Форму фазовых траекторий можно получить из решения:
+\begin{equation}\label{eq:item6-ellipse}
+\begin{aligned}
+(2x_1-x_2)^2+(x_2-x_1)^2
+&=(c_1\cos t+c_2\sin t)^2\\
+&\quad+(-c_1\sin t+c_2\cos t)^2\\
+&=c_1^2+c_2^2.
+\end{aligned}
+\end{equation}
+В координатах по базису $v_1,v_2$ это окружность, а в координатах
+$x_1,x_2$ --- эллипс.
+
+Графики координат построим при $0\le t\le13$ с шагом $0{,}01$,
+чтобы показать два полных периода колебаний
+(рисунки~\ref{fig:item6-x1}, \ref{fig:item6-x2}).
+Для фазового портрета достаточно одного периода $0\le t\le2\pi$:
+дальше точка повторяет тот же путь (рисунок~\ref{fig:item6-phase}).
+Кружками отмечены начальные положения, стрелками --- направление
+движения. Вторую траекторию покажем пунктиром, поскольку на фазовом
+портрете она совпадает с первой. Код приведён в приложении~А.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{item6_x1.pdf}
+\caption{Изменение координаты $x_1$ для системы из пункта 6}
+\label{fig:item6-x1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{item6_x2.pdf}
+\caption{Изменение координаты $x_2$ для системы из пункта 6}
+\label{fig:item6-x2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{item6_phase.pdf}
+\caption{Замкнутые фазовые траектории системы из пункта 6}
+\label{fig:item6-phase}
+\end{figure}
+\FloatBarrier
+
+\subsubsection*{Вывод по пункту 6}
+
+Обе координаты колеблются с периодом $2\pi$, а их амплитуды
+со временем не меняются. В отличие от пунктов 4 и 5, здесь нет
+множителя, который вызывал бы затухание или рост.
+
+На фазовом портрете точки движутся по замкнутым эллипсам
+по часовой стрелке. Для стартов из $v_1$ и $v_2$ правая часть
+\eqref{eq:item6-ellipse} равна~1, поэтому они дают один и тот же
+эллипс, но начинают движение из разных точек.
+
+Тип фазового портрета --- \textbf{центр}. Точка, начавшая движение
+достаточно близко к нулю, остаётся близко к нему, но при ненулевом
+начальном положении не стремится к нему. Поэтому устойчивость
+здесь есть, а асимптотической устойчивости нет.
+
+\FloatBarrier
+\subsection{Вывод по заданию 1}
+
+В пункте~3 собственные числа имели разные знаки. Поэтому
+траектория на одном собственном направлении сходилась к нулю,
+а на другом удалялась от него. Сходимости вдоль одного направления
+оказалось недостаточно для устойчивости всей системы.
+
+В пунктах~4--6 мы сохранили собственные векторы и меняли только
+действительную часть собственных чисел. При отрицательной
+действительной части траектории шли по спирали к нулю, при
+положительной --- по спирали от нуля, а при нулевой двигались
+по замкнутым эллипсам. В последнем случае траектория, начавшаяся
+достаточно близко к нулю, всё время оставалась вблизи него,
+но при ненулевом начальном положении к нему не сходилась.
+Поэтому система в пункте~6 устойчива, но не асимптотически устойчива.
+
+\clearpage
+\section{Задание 2. Дискретные динамические системы}
+
+В каждом пункте необходимо придумать дискретную динамическую система в соответствии с услвоиями пункта, при этом матрица А не должна быть диагональной и жордановой клеткой.
+
+\subsection{Пункт 1. Двойное собственное число \texorpdfstring{\(-1\)}{-1}}
+
+По условию \(\lambda_1=\lambda_2=-1\).
+
+\subsubsection*{Построение матрицы}
+
+Если бы у \(A\) было два линейно независимых собственных
+вектора \(v_1,v_2\), они образовали бы базис. Тогда для любого
+\(x=\alpha v_1+\beta v_2\) получили бы
+\[
+Ax=\alpha Av_1+\beta Av_2
+  =-\alpha v_1-\beta v_2=-x.
+\]
+В таком случае \(A=-I\), а эта матрица диагональна. Поэтому
+у \(A\) должно быть одно собственное направление. Пусть его
+задаёт вектор \(v=\columnvec{1}{1}\).
+
+Пусть \(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\).
+Из \(Av=-v\) получаем
+\[
+\begin{pmatrix}a&b\\c&d\end{pmatrix}\columnvec{1}{1}
+=\columnvec{a+b}{c+d}=\columnvec{-1}{-1}.
+\]
+По свойству следа \(a+d=\operatorname{tr} A=\lambda_1+\lambda_2=-2\).
+Таким образом,
+\[
+a+b=-1,\qquad c+d=-1,\qquad a+d=-2.
+\]
+У диагональной матрицы и жордановой клетки левый нижний элемент
+равен нулю. Возьмём \(c=1\). Тогда
+\[
+d=-1-c=-2,\qquad a=-2-d=0,\qquad b=-1-a=-1.
+\]
+Получим
+\begin{equation}\label{eq:task2-item1-matrix}
+A=\begin{pmatrix}0&-1\\1&-2\end{pmatrix}.
+\end{equation}
+
+\subsubsection*{Проверка матрицы}
+
+Оба внедиагональных элемента ненулевые, поэтому \(A\) не
+диагональна и не является жордановой клеткой. Проверим собственные
+числа:
+\[
+\det(A-\lambda I)
+=(-\lambda)(-2-\lambda)-(-1)\cdot1
+=\lambda^2+2\lambda+1=(\lambda+1)^2.
+\]
+Единственное собственное число \(\lambda=-1\) имеет
+алгебраическую кратность \(2\). На комплексной плоскости
+оба корня совпадают в точке \((-1,0)\) на единичной окружности
+(рисунок~\ref{fig:task2-item1-spectrum}).
+
+Найдём все собственные векторы. Уравнение \(Ax=-x\) даёт
+\[
+\columnvec{-x_2}{x_1-2x_2}=\columnvec{-x_1}{-x_2}
+\quad\Longleftrightarrow\quad x_1=x_2.
+\]
+Значит, все собственные векторы имеют вид \(tv\), где \(t\ne0\).
+Собственное направление одно, а геометрическая кратность
+собственного числа равна \(1\).
+
+Базис можно составить из одной жордановой цепочки длины \(2\).
+Найдём для выбранного \(v\) обобщённый собственный вектор \(w\):
+\[
+(A+I)w=v
+\quad\Longleftrightarrow\quad
+\begin{pmatrix}1&-1\\1&-1\end{pmatrix}\columnvec{w_1}{w_2}
+=\columnvec{1}{1}
+\quad\Longleftrightarrow\quad w_1-w_2=1.
+\]
+При \(w_2=1\) получаем \(w_1=2\). Векторы \(v=\columnvec{1}{1}\)
+и \(w=\columnvec{2}{1}\) образуют жорданову цепочку.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.36\linewidth]{task2_item1_spectrum.pdf}
+\caption{Двойное собственное число \(-1\) на комплексной плоскости}
+\label{fig:task2-item1-spectrum}
+\end{figure}
+
+\subsubsection*{Моделирование}
+
+Возьмём начальное положение \(x(0)=w\) вне собственной
+прямой. Отдельно рассмотрим старт \(x(0)=v\) на этой прямой.
+Для обоих стартов вычислим положения при \(k=0,\ldots,10\)
+по правилу
+\[
+x_1(k+1)=-x_2(k),\qquad x_2(k+1)=x_1(k)-2x_2(k),
+\]
+которое следует из \eqref{eq:task2-item1-matrix}.
+Точки на графиках соответствуют целым шагам. Линии помогают
+проследить порядок переходов. Код приведён в приложении~А.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{task2_item1_x1.pdf}
+\caption{Координата \(x_1(k)\) при старте из \(w\)}
+\label{fig:task2-item1-x1}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{task2_item1_x2.pdf}
+\caption{Координата \(x_2(k)\) при старте из \(w\)}
+\label{fig:task2-item1-x2}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{task2_item1_phase.pdf}
+\caption{Фазовая траектория при старте из \(w\)}
+\label{fig:task2-item1-phase}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.32\linewidth}
+\centering
+\includegraphics[width=\linewidth]{task2_item1_bounded_x1.pdf}
+\caption{Координата \(x_1(k)\) при старте из \(v\)}
+\label{fig:task2-item1-bounded-x1}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\centering
+\includegraphics[width=\linewidth]{task2_item1_bounded_x2.pdf}
+\caption{Координата \(x_2(k)\) при старте из \(v\)}
+\label{fig:task2-item1-bounded-x2}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\centering
+\includegraphics[width=\linewidth]{task2_item1_bounded_phase.pdf}
+\caption{Фазовая траектория при старте из \(v\)}
+\label{fig:task2-item1-bounded-phase}
+\end{minipage}
+\end{figure}
+
+\subsubsection*{Проверка устойчивости и вывод}
+
+На рисунках~\ref{fig:task2-item1-x1}--\ref{fig:task2-item1-phase}
+видно, что при старте из \(w\) точки попеременно уходят в
+противоположные стороны. Размах колебаний растёт. При старте
+из \(v\) точка чередует два положения \(v\) и \(-v\)
+(рисунки~\ref{fig:task2-item1-bounded-x1}--\ref{fig:task2-item1-bounded-phase}).
+
+Проверим, почему рост продолжается и при малых начальных
+отклонениях. Обозначим \(N=A+I\). Так как \(Nv=0\), \(Nw=v\),
+а \(v,w\) образуют базис, получаем \(N^2=0\). Так как \(A=-(I-N)\),
+при возведении в степень все слагаемые с \(N^2,N^3,\ldots\) исчезают:
+\[
+A^k=(-1)^k(I-N)^k=(-1)^k(I-kN).
+\]
+Для старта \(x(0)=\varepsilon w\), где \(\varepsilon>0\), отсюда
+\[
+x(k)=A^k(\varepsilon w)=\varepsilon(-1)^k(w-kv).
+\]
+Слагаемое \(\varepsilon kv\) растёт по длине при любом
+\(\varepsilon>0\). Значит, можно начать сколь угодно близко
+к нулю, но со временем точка всё равно уйдёт от него.
+Поэтому нулевое положение неустойчиво.
+
+В этом примере собственное число \(-1\) объясняет чередование
+знака. На собственной прямой расстояние до нуля сохраняется,
+а для любой точки вне неё \(Nx(0)=(x_1(0)-x_2(0))v\ne0\), и в
+формуле \(x(k)=(-1)^k(x(0)-kNx(0))\) появляется растущее
+слагаемое вдоль \(v\). Поэтому при \(\lvert\lambda\rvert=1\) здесь есть и
+ограниченные, и неограниченные траектории.
+\FloatBarrier
+
+\subsection{Пункт 2. Комплексные собственные числа}
+
+По условию \(\lambda_1=\dfrac{-1+i}{\sqrt{2}}\),
+\(\lambda_2=\dfrac{-1-i}{\sqrt{2}}\).
+
+\subsubsection*{Построение матрицы}
+
+Пусть \(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\).
+След матрицы равен сумме собственных чисел, а определитель ---
+их произведению. Поэтому
+\begin{align*}
+a+d &= \lambda_1+\lambda_2=-\frac{2}{\sqrt{2}}=-\sqrt{2},\\
+ad-bc &= \lambda_1\lambda_2
+=\frac{(-1+i)(-1-i)}{2}=\frac{1+1}{2}=1.
+\end{align*}
+Эти два условия задают характеристический многочлен
+\(\det(A-\lambda I)=\lambda^2-(a+d)\lambda+(ad-bc)\).
+
+Возьмём \(c=1\) и \(a=2\). Тогда
+\[
+d=-\sqrt{2}-a=-\sqrt{2}-2,\qquad
+b=ad-1=2(-\sqrt{2}-2)-1=-2\sqrt{2}-5.
+\]
+Получаем
+\begin{equation}\label{eq:task2-item2-matrix}
+A=\begin{pmatrix}
+2&-2\sqrt{2}-5\\
+1&-\sqrt{2}-2
+\end{pmatrix}.
+\end{equation}
+
+\subsubsection*{Проверка матрицы}
+
+Оба внедиагональных элемента ненулевые, поэтому \(A\)
+не диагональна и не является жордановой клеткой. Проверим
+собственные числа.
+\[
+\det(A-\lambda I)
+=(2-\lambda)(-\sqrt{2}-2-\lambda)+(2\sqrt{2}+5)
+=\lambda^2+\sqrt{2}\lambda+1.
+\]
+Дискриминант \(D=(\sqrt{2})^2-4=-2\), поэтому корни равны
+\[
+\lambda_{1,2}=\frac{-\sqrt{2}\pm i\sqrt{2}}{2}
+=\frac{-1\pm i}{\sqrt{2}}.
+\]
+Получились оба заданных числа.
+
+Найдём собственные векторы. Для \(v=\binom{x}{y}\) уравнение
+\(Av=\lambda v\) даёт
+\[
+\begin{cases}
+ax+by=\lambda x,\\
+x+dy=\lambda y.
+\end{cases}
+\qquad\Longrightarrow\qquad x=(\lambda-d)y.
+\]
+При \(\det(A-\lambda I)=0\) уравнения зависимы, поэтому достаточно
+второго. Подставим \(\lambda_1,\lambda_2\) и найденное \(d\).
+\[
+v_1=\binom{\lambda_1-d}{1}
+=\binom{2+\dfrac{1+i}{\sqrt{2}}}{1},
+\qquad
+v_2=\binom{\lambda_2-d}{1}
+=\binom{2+\dfrac{1-i}{\sqrt{2}}}{1}.
+\]
+Все собственные векторы для \(\lambda_1\) имеют вид \(yv_1\),
+а для \(\lambda_2\) --- \(yv_2\), где \(y\) --- любое ненулевое
+комплексное число. Оба собственных числа различны и имеют кратность
+\(1\). Поэтому векторы \(v_1,v_2\) образуют базис в \(\mathbb{C}^2\),
+а обобщённых собственных векторов порядка выше первого нет.
+
+\subsubsection*{Собственные числа на комплексной плоскости}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{task2_item2_eigenvalues.pdf}
+\caption{Собственные числа на комплексной плоскости}
+\label{fig:task2-item2-spectrum}
+\end{figure}
+
+На рисунке~\ref{fig:task2-item2-spectrum} оба числа лежат на
+единичной окружности. На каждом шаге составляющая вдоль \(v_j\)
+умножается на \(\lambda_j\), поэтому её длина сохраняется.
+После \(k\) шагов множитель равен \(\lambda_j^k\). При умножении
+комплексных чисел углы складываются, поэтому за восемь шагов
+получается \(8\cdot(\pm135^\circ)=\pm1080^\circ\), то есть
+три полных оборота. Значит, \(\lambda_1^8=\lambda_2^8=1\)
+и можно ожидать, что через восемь шагов траектория повторится.
+
+\subsubsection*{Моделирование}
+
+Возьмём два начальных положения \(\binom{1}{0}\) и
+\(\binom{0{,}25}{0}\). Для каждого вычислим точки при
+\(k=0,\ldots,16\) по формуле \(x(k+1)=Ax(k)\), где \(A\)
+задана в~\eqref{eq:task2-item2-matrix}.
+Точки на графиках соответствуют целым шагам. На фазовом портрете
+подписаны номера шагов для синей траектории.
+Код приведён в приложении~А.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{task2_item2_x1.pdf}
+\caption{Первая координата \(x_1(k)\)}
+\label{fig:task2-item2-x1}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{task2_item2_x2.pdf}
+\caption{Вторая координата \(x_2(k)\)}
+\label{fig:task2-item2-x2}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.73\linewidth]{task2_item2_phase.pdf}
+\caption{Фазовые траектории для двух начальных положений}
+\label{fig:task2-item2-phase}
+\end{figure}
+
+\subsubsection*{Проверка устойчивости и вывод}
+
+На рисунках~\ref{fig:task2-item2-x1} и~\ref{fig:task2-item2-x2}
+у обеих траекторий значения на шагах \(0\) и \(8\) совпадают,
+как и значения на шагах \(1\) и \(9\), \(2\) и \(10\) и так далее.
+На фазовом портрете (рисунок~\ref{fig:task2-item2-phase})
+видно, что точка может временно удаляться от нуля. Например,
+синяя точка за два шага уходит с расстояния \(1\) до расстояния
+примерно \(4{,}08\), а на восьмом шаге возвращается на старт.
+
+Докажем, что траектория повторяется при любом старте.
+Поскольку \(A^8v_1=\lambda_1^8v_1=v_1\) и
+\(A^8v_2=\lambda_2^8v_2=v_2\), матрица \(A^8\) сохраняет
+оба базисных вектора. Значит, \(A^8=I\) и \(x(k+8)=x(k)\).
+Достаточно проверить положения с шага \(0\) по шаг \(7\).
+Каждое из них линейно зависит от старта, поэтому при достаточно
+близком к нулю старте все восемь положений останутся в любом заданном
+круге вокруг нуля. Значит, нулевое положение устойчиво.
+Из ненулевого старта точка всё время возвращается в исходное
+положение, поэтому асимптотической устойчивости нет.
+\FloatBarrier
+
+\subsection{Пункт 3. Чисто мнимые собственные числа}
+
+По условию \(\lambda_1=i\), \(\lambda_2=-i\).
+
+\subsubsection*{Построение матрицы}
+
+Пусть \(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\).
+След равен сумме собственных чисел, а определитель равен
+их произведению. Получаем
+\[
+a+d=i+(-i)=0,\qquad ad-bc=i(-i)=1.
+\]
+Выберем \(a=1\) и \(d=-1\). Тогда \(-1-bc=1\), откуда
+\(bc=-2\). Возьмём \(b=2\) и \(c=-1\). Получаем матрицу
+\begin{equation}\label{eq:task2-item3-matrix}
+A=\begin{pmatrix}1&2\\-1&-1\end{pmatrix}.
+\end{equation}
+
+\subsubsection*{Проверка матрицы}
+
+Оба внедиагональных элемента ненулевые, поэтому \(A\) не является
+диагональной матрицей или жордановой клеткой.
+Вычислим характеристический многочлен.
+\[
+\det(A-\lambda I)=(1-\lambda)(-1-\lambda)+2
+=\lambda^2+1.
+\]
+Уравнение \(\lambda^2+1=0\) даёт заданные числа \(i\) и \(-i\).
+
+Для собственного вектора \(v=\binom{x}{y}\) из \(Av=\lambda v\)
+получаем
+\[
+\begin{cases}
+x+2y=\lambda x,\\
+-x-y=\lambda y.
+\end{cases}
+\]
+Из второго уравнения \(x=-(1+\lambda)y\). Значит, для \(\lambda_1=i\)
+собственные векторы имеют вид \(C_1v_1\), а для \(\lambda_2=-i\) ---
+\(C_2v_2\), где
+\[
+v_1=\binom{-1-i}{1},\qquad
+v_2=\binom{-1+i}{1},\qquad C_1,C_2\in\mathbb{C}\setminus\{0\}.
+\]
+Собственные числа различны и имеют алгебраическую кратность \(1\).
+Векторы \(v_1,v_2\) образуют базис в \(\mathbb{C}^2\).
+Обе жордановы цепочки имеют длину \(1\), поэтому обобщённых
+собственных векторов порядка выше первого нет.
+
+\subsubsection*{Собственные числа на комплексной плоскости}
+
+Числа \(i\) и \(-i\) находятся в точках \((0,1)\) и \((0,-1)\)
+на единичной окружности. Их углы с положительной вещественной
+полуосью равны \(90^\circ\) и \(-90^\circ\) соответственно.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{task2_item3_eigenvalues.pdf}
+\caption{Собственные числа на комплексной плоскости}
+\label{fig:task2-item3-spectrum}
+\end{figure}
+
+\subsubsection*{Моделирование}
+
+Возьмём два начальных положения \(\binom{1}{0}\) и
+\(\binom{0}{0{,}25}\). Второй старт выберем ближе к нулю,
+чтобы сравнить траектории при разных начальных отклонениях.
+Вычислим состояния на шагах \(k=0,\ldots,8\) по формуле
+\(x(k+1)=Ax(k)\), где \(A\) задана в~\eqref{eq:task2-item3-matrix}.
+Например, на первом шаге из \(\binom{1}{0}\) получаем
+\[
+x(1)=\begin{pmatrix}1&2\\-1&-1\end{pmatrix}\binom{1}{0}
+=\binom{1}{-1}.
+\]
+На рисунках отмечены точки для целых шагов. Стрелки на фазовом
+портрете показывают порядок переходов. Код приведён в приложении~А.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{task2_item3_x1.pdf}
+\caption{Первая координата \(x_1(k)\)}
+\label{fig:task2-item3-x1}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{task2_item3_x2.pdf}
+\caption{Вторая координата \(x_2(k)\)}
+\label{fig:task2-item3-x2}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.73\linewidth]{task2_item3_phase.pdf}
+\caption{Фазовые траектории для двух начальных положений}
+\label{fig:task2-item3-phase}
+\end{figure}
+
+\subsubsection*{Проверка устойчивости}
+
+На рисунках~\ref{fig:task2-item3-x1} и~\ref{fig:task2-item3-x2}
+видно, что у каждой траектории обе координаты совпадают на шагах
+\(0,4,8\). Между этими шагами рисунок колебаний тоже повторяется.
+На фазовом портрете (рисунок~\ref{fig:task2-item3-phase}) каждая
+траектория проходит по четырём точкам и возвращается на старт.
+Траектория с меньшим начальным отклонением остаётся ближе к нулю.
+
+Проверим повторение для любого старта. Из \eqref{eq:task2-item3-matrix}
+получаем
+\[
+A^2=\begin{pmatrix}1-2&2-2\\-1+1&-2+1\end{pmatrix}=-I,
+\qquad A^4=(-I)^2=I.
+\]
+Значит, \(x(k+4)=x(k)\). Первые четыре положения имеют вид
+\(x(0),\,Ax(0),\,-x(0),\,-Ax(0)\). Все они остаются сколь
+угодно близко к нулю при достаточно малом \(x(0)\), поэтому
+нулевое равновесие устойчиво. При ненулевом старте точка
+возвращается в исходное положение через каждые четыре шага,
+поэтому к нулю она не сходится.
+
+Это видно и по собственным числам. На каждом шаге коэффициенты
+при \(v_1\) и \(v_2\) умножаются на \(i\) и \(-i\) соответственно.
+Поскольку оба числа имеют модуль \(1\), модули коэффициентов
+сохраняются. За четыре шага множители становятся равными
+единице, так как \(i^4=(-i)^4=1\).
+
+\subsubsection*{Вывод по пункту}
+
+В этом случае собственные числа \(i\) и \(-i\) на единичной
+окружности дают колебания без затухания. Траектории повторяются
+каждые четыре шага. Нулевое равновесие устойчиво, а ненулевые
+траектории к нему не сходятся.
+\FloatBarrier
+
+\subsection{Пункт №4}
+
+Собственные числа \(\lambda_{1,2}=\dfrac{1}{\sqrt{2}}\pm\dfrac{1}{\sqrt{2}}i\).
+
+Построим матрицу \(A\).
+Пусть \(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\).
+Тогда
+\[
+\begin{aligned}
+\operatorname{tr}(A)&=a+d=\lambda_1+\lambda_2=\sqrt{2},\\
+\det(A)&=ad-bc=\lambda_1\lambda_2=1.
+\end{aligned}
+\]
+Получаем систему уравнений
+\[
+\begin{cases}
+a+d=\sqrt{2},\\
+ad-bc=1.
+\end{cases}
+\]
+Пусть \(a=1\Rightarrow d=\sqrt{2}-1\).
+Тогда \(\sqrt{2}-1-bc=1\Rightarrow bc=+\sqrt{2}-2\).
+Пусть \(c=1\Rightarrow b=+\sqrt{2}-2\).
+Получаем
+\[
+A=\begin{pmatrix}1&+\sqrt{2}-2\\1&\sqrt{2}-1\end{pmatrix}.
+\]
+
+Проверим, что матрица \(A\) удовлетворяет требованиям.
+\[
+\begin{aligned}
+\det(A-\lambda I)
+&=\begin{vmatrix}1-\lambda&\sqrt{2}-2\\1&\sqrt{2}-1-\lambda\end{vmatrix}\\
+&=(1-\lambda)(\sqrt{2}-1-\lambda)-\sqrt{2}+2\\
+&=\lambda^2-\sqrt{2}\lambda+1.
+\end{aligned}
+\]
+\(D=b^2-4ac=2-4=-2\Rightarrow\) действительных корней нету!
+\[
+\lambda_{1,2}=\frac{\sqrt{2}\pm\sqrt{-2}}{2}
+=\frac{\sqrt{2}\pm i\sqrt{2}}{2}
+=\frac{\sqrt{2}}{2}\pm i\frac{\sqrt{2}}{2}
+=\frac{1}{\sqrt{2}}\pm i\frac{1}{\sqrt{2}}.
+\]
+Итак, внедиагональные элементы матрицы ненулевые и собственные числа те же самые.
+Поэтому \(A\) недиагональна. Диагональные элементы различны, поэтому \(A\)
+также не является жордановой клеткой. Матрица получена правильно.
+
+Найдём собственные векторы.
+\[
+Av=\lambda v,\qquad \text{где }v=\binom{x_1}{x_2}.
+\]
+\[
+\begin{pmatrix}1&\sqrt{2}-2\\1&\sqrt{2}-1\end{pmatrix}
+\binom{x_1}{x_2}=\binom{\lambda x_1}{\lambda x_2}.
+\]
+\[
+\begin{cases}
+x_1+(\sqrt{2}-2)x_2=\lambda x_1,\\
+x_1+(\sqrt{2}-1)x_2=\lambda x_2.
+\end{cases}
+\]
+Из 2-го уравнения \(x_1=(\lambda-\sqrt{2}+1)x_2\).
+Тогда получаем
+\[
+v=x_2\binom{\lambda-\sqrt{2}+1}{1},\qquad
+\text{где }x_2\in\mathbb{C}\setminus\{0\}.
+\]
+Первое уравнение тоже выполняется, так как \(\lambda^2-\sqrt{2}\lambda+1=0\).
+\[
+x_1+(\sqrt{2}-2)x_2=(\lambda-1)x_2
+=\lambda(\lambda-\sqrt{2}+1)x_2=\lambda x_1.
+\]
+\[
+\begin{aligned}
+\text{Для }\lambda_1:\quad &v_1=c_1\binom{\lambda_1-\sqrt{2}+1}{1},\\
+\text{для }\lambda_2:\quad &v_2=c_2\binom{\lambda_2-\sqrt{2}+1}{1},
+\qquad c_1,c_2\in\mathbb{C}\setminus\{0\}.
+\end{aligned}
+\]
+У матрицы два различных собственных значения с алгебраическими кратностями \(1\).
+Значит, она имеет две жордановы цепочки длины \(1\), поэтому соответствующие
+собственные векторы \(v_1\) и \(v_2\) линейно независимы и образуют базис \(\mathbb{C}^2\).
+Следовательно, обобщённых собственных векторов порядка выше первого нет.
+
+Отметим значения на комплексной плоскости.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{task2_item4_eigenvalues.pdf}
+\caption{Собственные числа на комплексной плоскости}
+\end{figure}
+
+На плоскости мы видим, что \(\lambda_1\) и \(\lambda_2\) расположены
+на единичной окружности, то есть \(|\lambda_1|=|\lambda_2|=1\).
+Также углы с положительным направлением оси \(x\) равны \(45^\circ\) и \(-45^\circ\).
+При каждом шаге коэффициенты при \(v_1\) и \(v_2\) умножаются на \(\lambda_1\) и \(\lambda_2\)
+соответственно, поэтому их модули сохраняются. За 8 шагов углы складываются до
+\(8\cdot(\pm45^\circ)=\pm360^\circ\) --- полный оборот. Значит,
+\(\lambda_1^8=\lambda_2^8=1\), и через 8 шагов точка должна будет вернуться в исходное положение.
+
+\subsubsection*{Моделирование}
+
+Возьмём два начальных положения \(\binom{1}{0}\) и \(\binom{0}{0{,}25}\).
+Вычислим состояния на шагах \(k=0,\ldots,16\) по правилу \(x(k+1)=Ax(k)\).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.89\linewidth]{task2_item4_x1.png}
+\caption{Первая координата \(x_1(k)\)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.89\linewidth]{task2_item4_x2.png}
+\caption{Вторая координата \(x_2(k)\)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\linewidth]{task2_item4_phase.png}
+\caption{Фазовый портрет \(x_2(x_1)\)}
+\end{figure}
+
+На графиках для обоих стартов \(x(0)=x(8)=x(16)\).
+На фазовом портрете обе траектории замкнуты. Оранжевая траектория,
+начавшаяся ближе к нулю, остаётся ближе к нему.
+
+Для \(j=1,2\) имеем \(A^8v_j=\lambda_j^8v_j=v_j\).
+Векторы \(v_1,v_2\) образуют базис, поэтому \(A^8=I\) и \(x(k+8)=x(k)\).
+Первые восемь положений \(x(j)=A^jx(0)\), \(j=0,\ldots,7\), непрерывно
+зависят от старта и равны нулю при \(x(0)=0\). Поэтому для любой
+окрестности нуля все восемь положений лежат в ней при любом достаточно
+малом начальном отклонении. Дальше они повторяются, значит нулевое
+равновесие устойчиво по Ляпунову. При ненулевом старте \(x(8m)=x(0)\ne0\)
+для всех \(m=0,1,\ldots\), поэтому асимптотической устойчивости нет.
+
+\subsubsection*{Вывод}
+
+Собственные числа лежат на единичной окружности, поэтому модули
+коэффициентов при собственных векторах сохраняются. Углы \(45^\circ\)
+и \(-45^\circ\) дают \(\lambda_1^8=\lambda_2^8=1\). Поскольку собственные
+векторы образуют базис, получаем \(A^8=I\). Это объясняет возврат
+в исходное положение через каждые \(8\) шагов, который виден на графиках
+для обоих стартов.
+
+При достаточно малом начальном отклонении все восемь повторяющихся
+положений остаются близко к нулю. Поэтому нулевое равновесие устойчиво
+по Ляпунову. Из ненулевого старта точка каждые \(8\) шагов возвращается
+в него, поэтому асимптотической устойчивости нет.
+\FloatBarrier
+
+\subsection{Пункт №5}
+
+Собственные значения \(\lambda_{1,2}=1\).
+
+Пусть \(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\). Тогда
+\[
+\begin{aligned}
+\operatorname{tr}(A)&=a+d=\lambda_1+\lambda_2=2,\\
+\det(A)&=ad-bc=\lambda_1\lambda_2=1.
+\end{aligned}
+\]
+Имеем
+\[
+\begin{cases}
+a+d=2,\\
+ad-bc=1.
+\end{cases}
+\]
+Пусть \(a=3\), \(d=-1\), \(b=-2\), \(c=2\). Получаем
+\[
+A=\begin{pmatrix}3&-2\\2&-1\end{pmatrix}.
+\]
+
+Проверим, что матрица удовлетворяет требованиям, и найдём
+собственные векторы и обобщённые собственные векторы.
+\[
+\begin{aligned}
+\det(A-\lambda I)
+&=\begin{vmatrix}3-\lambda&-2\\2&-1-\lambda\end{vmatrix}
+=(3-\lambda)(-1-\lambda)+4\\
+&=-3+\lambda-3\lambda+\lambda^2+4
+=\lambda^2-2\lambda+1=(\lambda-1)^2.
+\end{aligned}
+\]
+Получаем \(\lambda_{1,2}=1\) и алгебраическую кратность \(2\).
+Матрица \(A\) имеет нужные собственные значения. Внедиагональные
+элементы ненулевые, поэтому \(A\) недиагональна. Диагональные элементы
+различны, поэтому \(A\) также не является жордановой клеткой.
+Значит, \(A\) подходит.
+
+Найдём собственные векторы. Пусть \(v=\binom{x_1}{x_2}\ne0\) ---
+собственный вектор, соответствующий собственному числу \(\lambda\).
+Из \(Av=\lambda v\) при \(\lambda=1\) получаем
+\[
+\begin{pmatrix}3&-2\\2&-1\end{pmatrix}\binom{x_1}{x_2}
+=\binom{x_1}{x_2}
+\quad\Longrightarrow\quad
+\begin{cases}
+3x_1-2x_2=x_1,\\
+2x_1-x_2=x_2.
+\end{cases}
+\]
+Оба уравнения дают \(x_1=x_2\). Тогда
+\[
+v=\binom{x_2}{x_2}=c_1\binom{1}{1},\qquad
+c_1\in\mathbb{R}\setminus\{0\}.
+\]
+Итак, собственное подпространство для \(\lambda=1\) имеет вид
+\(\operatorname{span}\left\{\binom{1}{1}\right\}\).
+Поэтому геометрическая кратность числа равна \(1\), а его
+алгебраическая кратность равна \(2\). Значит, этому собственному
+числу соответствует одна жорданова цепочка длины \(2\).
+
+Найдём обобщённый собственный вектор. Возьмём \(c_1=1\),
+тогда \(v=\binom{1}{1}\). Из \((A-\lambda I)w=v\) получаем
+\[
+\begin{pmatrix}2&-2\\2&-2\end{pmatrix}\binom{y_1}{y_2}
+=\binom{1}{1}
+\quad\Longrightarrow\quad
+\begin{cases}
+2y_1-2y_2=1,\\
+2y_1-2y_2=1.
+\end{cases}
+\]
+Отсюда \(y_1=\frac{1+2y_2}{2}\). Обозначим \(y_2=c_2\). Тогда
+\[
+w=\binom{\frac{1+2c_2}{2}}{c_2}
+=\binom{\frac12+c_2}{c_2}
+=\binom{\frac12}{0}+c_2\binom{1}{1},\qquad c_2\in\mathbb{R}.
+\]
+Выберем \(c_2=0\). Тогда \(w=\binom{\frac12}{0}\).
+
+Таким образом, матрица \(A\) имеет собственное число \(\lambda=1\)
+алгебраической кратности \(2\) и геометрической кратности \(1\).
+Векторы \(v\) и \(w\) образуют жорданову цепочку длины \(2\), так как
+\((A-I)v=0\) и \((A-I)w=v\).
+
+Изобразим \(\lambda_1=\lambda_2=1\) на комплексной плоскости.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{task2_item5_spectrum.pdf}
+\caption{Собственные числа на комплексной плоскости}
+\end{figure}
+
+Двойное собственное число \(\lambda=1\) лежит на единичной окружности
+и имеет аргумент \(0^\circ\).
+
+\subsubsection*{Моделирование}
+
+Возьмём два начальных положения \(x(0)=v=(1,1)^T\) и
+\(x(0)=w=(\frac12,0)^T\). Построим траектории на шагах
+\(k=0,\ldots,6\) по правилу \(x(k+1)=Ax(k)\).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{task2_item5_x1.pdf}
+\caption{Первая координата \(x_1(k)\)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{task2_item5_x2.pdf}
+\caption{Вторая координата \(x_2(k)\)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\linewidth]{task2_item5_phase.pdf}
+\caption{Фазовый портрет для двух начальных положений}
+\end{figure}
+
+На графиках видно, что при старте из \(v\) обе координаты постоянны.
+При старте из \(w\) обе координаты увеличиваются на \(1\) за шаг,
+а точки фазового портрета лежат на прямой, параллельной \(v\).
+
+Проверим, почему при старте из \(w\) получается одинаковый сдвиг.
+По жордановой цепочке \(Av=v\) и \(Aw=w+v\). На первом шаге
+получаем \(w+v\), на втором \(A(w+v)=Aw+Av=w+2v\).
+Если на шаге \(k\) точка находится в \(w+kv\), то следующий шаг даёт
+\[
+A(w+kv)=Aw+kAv=w+(k+1)v.
+\]
+Значит, при старте из \(w\) имеем \(x(k)=w+kv\) для всех \(k\ge0\).
+
+Возьмём \(x(0)=\varepsilon w\), где \(\varepsilon>0\). Начальное
+отклонение \(\lVert x(0)\rVert=\varepsilon/2\) можно сделать сколь
+угодно малым. По линейности \(x(k)=\varepsilon(w+kv)\), поэтому
+\(x_2(k)=k\varepsilon>1\) при \(k>1/\varepsilon\). Из сколь угодно
+близкого к нулю старта траектория выходит за пределы круга радиуса
+\(1\). Следовательно, нулевое равновесие неустойчиво.
+
+При старте из \(v\) для всех шагов \(x(k)=v\), поскольку \(Av=v\).
+Эта стационарная траектория показана отдельно.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{task2_item5_bounded.pdf}
+\caption{Графики для стационарной траектории при \(x(0)=v\)}
+\end{figure}
+
+\subsubsection*{Вывод}
+
+Двойное собственное число \(\lambda=1\) лежит на единичной окружности.
+При старте из \(v\) точка остаётся на месте. При старте из \(w\)
+жорданова цепочка длины \(2\) приводит к линейному росту \(x(k)=w+kv\).
+Такой рост возникает и при сколь угодно малых ненулевых стартах
+\(\varepsilon w\), поэтому нулевое равновесие неустойчиво.
+\FloatBarrier
+
+% Следующие пункты задания 1 добавляются здесь.
+% Общее заключение по работе добавляется перед приложением.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{ПРИЛОЖЕНИЕ А. Код построения графиков}
+\section*{ПРИЛОЖЕНИЕ А}
+{\centering Код построения графиков\par}
+
+%\providecommand{\codefontsize}{\fontsize{9.5pt}{11.75pt}\selectfont}
+%\VerbatimInput[fontsize=\codefontsize,baselinestretch=0.9,numbers=left, numbersep=5pt,xleftmargin=7mm]{plot_lab4.py}
+  
+\end{document}
+
+
