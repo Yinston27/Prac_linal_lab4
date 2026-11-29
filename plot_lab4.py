@@ -226,7 +226,20 @@ def main():
     discrete("task2_item5", matrix, [w, v], 6)
     spectrum("task2_item5_spectrum", [1])
     stationary_summary("task2_item5", matrix, v, 6)
+    # Пункт 6. Двойное собственное число -1 * c = -0,5
+    matrix = np.array([[1, -1.5], [1.5, -2]])
+    discrete("task2_item6", matrix, [(7, -7)], 8)
+    discrete("task2_item6_bounded", matrix, [(-4, 8)], 8, orange=True)
+    spectrum("task2_item6_spectrum", [-0.5])
+    # Пункт 7. Собственные числа 0.5i и -0.5i.
+    matrix = np.array([[1, 0.5], [-0.5, -1]])
+    discrete("task2_item7", matrix, [(1, 0), (-1, 0.5)], 15)
+    spectrum("task2_item7_eigenvalues", [0.5j, -0.5j])
+    # Пункт 8. Двойное собственное число 1*c = 0.5.
 
 
 if __name__ == "__main__":
-    main()
+    # main()
+    ...
+
+ 
