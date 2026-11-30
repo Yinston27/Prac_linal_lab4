@@ -220,7 +220,12 @@ def main():
     discrete("task2_item4", matrix, [(1, 0), (0, 0.25)], 16,
              period=8, suffix="png")
     spectrum("task2_item4_eigenvalues", [(1 + 1j) / root, (1 - 1j) / root])
-
+    # Пункт 5. Двойное собственное число 1.
+    matrix = np.array([[3, -2], [2, -1]])
+    v, w = (1, 1), (0.5, 0)
+    discrete("task2_item5", matrix, [w, v], 6)
+    spectrum("task2_item5_spectrum", [1])
+    stationary_summary("task2_item5", matrix, v, 6)
     # Пункт 6. Двойное собственное число -1 * c = -0,5
     matrix = np.array([[1, -1.5], [1.5, -2]])
     discrete("task2_item6", matrix, [(7, -7)], 8)
@@ -238,9 +243,9 @@ def main():
     stationary_summary("task2_item8", matrix, w, 6)    
     # Пункт 9. Двойное собственное число -1*d = -2.
     matrix = np.array([[-1, -1], [1, -3]])
-    discrete("task2_item1", matrix, [(2, 1)], 7)
-    discrete("task2_item1_bounded", matrix, [(1, 1)], 7, orange=True)
-    spectrum("task2_item1_spectrum", [-2])
+    discrete("task2_item9", matrix, [(2, 1)], 7)
+    discrete("task2_item9_bounded", matrix, [(1, 1)], 7, orange=True)
+    spectrum("task2_item9_spectrum", [-2])
     # Пункт 10. Собственные числа i и -i.
     matrix = np.array([[1, 3 -1j], [-1.5 - 0.5j, -1]])
     discrete("task2_item10", matrix, [(1, 0), (0, 0.25)], 8)
@@ -248,14 +253,14 @@ def main():
     # Пункт 11. Двойное собственное число 2.
     matrix = np.array([[4, -2], [2, 0]])
     v, w = (1, 1), (0.5, 0)
-    discrete("task2_item5", matrix, [w, v], 6)
-    spectrum("task2_item5_spectrum", [2])
-    stationary_summary("task2_item5", matrix, v, 6)
+    discrete("task2_item11", matrix, [w, v], 6)
+    spectrum("task2_item11_spectrum", [2])
+    stationary_summary("task2_item11", matrix, v, 6)
     # Пункт 12. Собственное число 0.
     spectrum("task2_item12_spectrum", [0])
     matrix = np.array([[2, -1], [4, -2]])
     v, w = (1, 2), (1, 1)
-    discrete("task2_item5", matrix, [w, v], 3)
+    discrete("task2_item12", matrix, [w, v], 3)
 
 
 if __name__ == "__main__":
