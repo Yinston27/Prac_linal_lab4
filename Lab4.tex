@@ -1220,6 +1220,104 @@ x(k)=w+kv.
 
 \FloatBarrier
 
+Требуется
+\[
+\lambda_1=\lambda_2=-0.5.
+\]
+
+Выберем матрицу
+\begin{equation}
+\label{eq:task2-item6-matrix}
+A=
+\begin{pmatrix}
+0&-1\\
+1&-2
+\end{pmatrix}.
+\end{equation}
+
+Она не является ни диагональной, ни жордановой клеткой.
+
+Характеристический многочлен:
+\[
+\det(A-\lambda I)
+=(\lambda+1)^2.
+\]
+
+Собственное число:
+\[
+\lambda=-1.
+\]
+
+Собственный вектор:
+\[
+v=\columnvec{1}{1}.
+\]
+
+Обобщённый собственный вектор:
+\[
+w=\columnvec{2}{1},
+\]
+для которого
+\[
+(A+I)v=0,
+\qquad
+(A+I)w=v.
+\]
+
+На комплексной плоскости собственное число находится в точке
+$(-1,0)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.36\linewidth]{task2_item6_spectrum.pdf}
+\caption{Двойное собственное число $-0.5$ на комплексной плоскости}
+\end{figure}
+
+Для моделирования выбраны начальные состояния $v$ и $w$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{task2_item6_x1.pdf}
+\caption{Координата $x_1(k)$ при старте из $w$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{task2_item6_x2.pdf}
+\caption{Координата $x_2(k)$ при старте из $w$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{task2_item6_phase.pdf}
+\caption{Фазовая траектория при старте из $w$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{task2_item6_bounded_x1.pdf}
+\caption{Координата $x_1(k)$ при старте из $v$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{task2_item6_bounded_x2.pdf}
+\caption{Координата $x_2(k)$ при старте из $v$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{task2_item6_bounded_phase.pdf}
+\caption{Фазовая траектория при старте из $v$}
+\end{figure}
+
+\FloatBarrier
+
+При старте из собственного вектора точка чередуется между двумя
+знаками из-за $\lambda=-1$. При наличии обобщённого собственного
+вектора появляется дополнительный линейно растущий множитель.
+Поэтому система неустойчива.
+
 
 \subsection*{Вывод по заданию 2}
 
