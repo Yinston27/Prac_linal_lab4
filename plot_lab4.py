@@ -167,8 +167,8 @@ def spectrum(name, values):
             arrow(ax, arc[-5], arc[-1], color, shrinkA=0, shrinkB=0)
             degree = rf"{np.degrees(angle):g}^\circ"
             ax.text(0.34, np.sign(y) * 0.52, "$" + degree + "$", color=color)
-    ax.set(xlim=(-1.34, 1.34), ylim=(-1.23, 1.23),
-           xticks=[-1, 0, 1], yticks=[-1, 0, 1])
+    ax.set(xlim=(-2.34, 2.34), ylim=(-2.23, 2.23),
+           xticks=[-2, 0, 2], yticks=[-2, 0, 2])
     save(fig, ax, name, legend=False)
 
 
@@ -264,8 +264,16 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # main()
+    # Пункт 9. Двойное собственное число -1*d = -2.
+    matrix = np.array([[-1, -1], [1, -3]])
+    spectrum("task2_item9_spectrum", [-2])
+    # Пункт 10. Собственные числа i и -i.
+    matrix = np.array([[1, 3 -1j], [-1.5 - 0.5j, -1]])
+   
+    spectrum("task2_item10_eigenvalues", [2j, -2j])
+    # Пункт 11. Двойное собственное число 2.
+    matrix = np.array([[4, -2], [2, 0]])
 
-    ...
+    spectrum("task2_item11_spectrum", [2])
 
- 

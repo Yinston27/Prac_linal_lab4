@@ -1568,6 +1568,9 @@ $(-2,0)$.
 \caption{Фазовая траектория при старте из $v_2$}
 \end{figure}
 
+
+
+
 \FloatBarrier
 
 
@@ -1645,6 +1648,182 @@ x_2(0)=\columnvec{0}{0.25}.
 
 \FloatBarrier
 
+
+\subsection{Пункт 11. Двойное собственное число \(2\)}
+
+Требуется
+\[
+\lambda_1=\lambda_2=2.
+\]
+
+Выберем матрицу
+\[
+A=
+\begin{pmatrix}
+4&-2\\
+2&0
+\end{pmatrix}.
+\]
+
+Матрица не является ни диагональной, ни жордановой клеткой.
+
+Характеристический многочлен:
+\[
+\det(A-\lambda I)
+=
+(\lambda-2)^2.
+\]
+
+Собственное число:
+\[
+\lambda=2.
+\]
+
+Собственный вектор:
+\[
+v=\columnvec{1}{1}.
+\]
+
+Обобщённый собственный вектор:
+\[
+w=\columnvec{0.5}{0},
+\]
+для которого
+\[
+(A-2I)v=0,
+\qquad
+(A-2I)w=v.
+\]
+
+Следовательно, имеется жорданова цепочка длины $2$.
+
+На комплексной плоскости собственное число расположено в точке
+$(2,0)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{task2_item11_spectrum.pdf}
+\caption{Собственные числа на комплексной плоскости}
+\end{figure}
+
+Для моделирования выбраны начальные положения
+\[
+x_1(0)=\columnvec{0.5}{0},
+\qquad
+x_2(0)=v=\columnvec{1}{1}.
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{task2_item11_x1.pdf}
+\caption{Первая координата $x_1(k)$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{task2_item11_x2.pdf}
+\caption{Вторая координата $x_2(k)$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\linewidth]{task2_item11_phase.pdf}
+\caption{Фазовый портрет для двух начальных положений}
+\end{figure}
+
+\FloatBarrier
+
+
+
+\FloatBarrier
+
+\subsection{Пункт 12. Двойное собственное число \(0\)}
+
+Требуется
+\[
+\lambda_1=\lambda_2=0.
+\]
+
+Выберем матрицу
+\[
+A=
+\begin{pmatrix}
+2&-1\\
+4&-2
+\end{pmatrix}.
+\]
+
+Матрица не является ни диагональной, ни жордановой клеткой.
+
+Характеристический многочлен:
+\[
+\det(A-\lambda I)
+=
+\lambda^2.
+\]
+
+Собственное число:
+\[
+\lambda=0.
+\]
+
+Собственный вектор:
+\[
+v=\columnvec{1}{2}.
+\]
+
+Обобщённый собственный вектор:
+\[
+w=\columnvec{1}{1},
+\]
+для которого
+\[
+Av=0,
+\qquad
+Aw=v.
+\]
+
+Следовательно, имеется жорданова цепочка длины $2$.
+
+На комплексной плоскости собственное число расположено в точке
+$(0,0)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{task2_item12_spectrum.pdf}
+\caption{Собственные числа на комплексной плоскости}
+\end{figure}
+
+Для моделирования выбраны начальные положения
+\[
+x_1(0)=v=\columnvec{1}{1},
+\qquad
+x_2(0)=w=\columnvec{1}{2}.
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{task2_item12_x1.pdf}
+\caption{Первая координата $x_1(k)$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{task2_item12_x2.pdf}
+\caption{Вторая координата $x_2(k)$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\linewidth]{task2_item12_phase.pdf}
+\caption{Фазовый портрет для двух начальных положений}
+\end{figure}
+
+\FloatBarrier
+
+
+
+\FloatBarrier
 
 \subsection*{Вывод по заданию 2}
 
