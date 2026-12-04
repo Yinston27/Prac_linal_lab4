@@ -3,5 +3,5 @@
 *.out
 *.toc
 *.synctex.gz
-*.pdf
+
 !PLA_LAB4_2025.pdf
